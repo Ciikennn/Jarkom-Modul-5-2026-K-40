@@ -1203,8 +1203,17 @@ Script menampilkan `ip -br a`, `ip_forward`, dan ping ke setiap router tetangga 
 
 ### Hasil
 
-- Semua **16 link** berhasil ping dua arah, `ip_forward = 1` di semua router.
-- Gendo eth0 mendapat **192.168.122.5/24** dari NAT1 (DHCP).
+![Soal 2](img/jarkom5no2.png)
+
+![Soal 2](img/jarkom5no2%20(2).png)
+
+![Soal 2](img/jarkom5no2%20(3).png)
+![Soal 2](img/jarkom5no2%20(4).png)
+![Soal 2](img/jarkom5no2%20(5).png)
+![Soal 2](img/jarkom5no2%20(6).png)
+![Soal 2](img/jarkom5no2%20(7).png)
+![Soal 2](img/jarkom5no2%20(8).png)
+
 
 ---
 
@@ -2247,7 +2256,8 @@ echo "/root/no3.sh siap"
 
 ### Hasil
 
-Armisael berhasil ping **Lilith**, **Sachiel**, dan **Comm-Net**. Traceroute ke Lilith: `192.231.4.81 → 192.231.4.129 → 192.231.4.134 → 192.231.4.170 → 192.231.4.74`.
+![Soal 3](img/jarkom5no3.png)
+
 
 ---
 
@@ -2375,7 +2385,10 @@ iptables -t nat -L POSTROUTING -n -v
 
 ### Hasil
 
-Armisael dan Lilith berhasil ping `8.8.8.8` dan `deb.debian.org`; counter MASQUERADE naik.
+![Soal 2](img/jarkom5no4.png)
+![Soal 2](img/jarkom5no4%20(2).png)
+
+
 
 ---
 
@@ -2517,7 +2530,10 @@ ping -c 3 8.8.8.8
 
 ### Hasil
 
-`iptables -S` menampilkan policy DROP beserta rule di atas; Armisael tetap bisa ping 8.8.8.8.
+![Soal 2](img/jarkom5no5.png)
+
+![Soal 5](img/jarkom5no5%20(2).png)
+
 
 ---
 
@@ -3031,7 +3047,9 @@ echo "/root/no6.sh siap"
 
 ### Hasil
 
-Sebelum dan sesudah restart Unit-01 tetap `192.231.4.66/29`, `default via 192.231.4.65`, ping gateway 0% loss.
+![Soal 2](img/jarkom5no6.png)
+![Soal 2](img/jarkom5no6%20(2).png)
+
 
 ---
 
@@ -3180,7 +3198,8 @@ cat /root/pesan_5000.log /root/pesan_5001.log
 
 ### Hasil
 
-Pesan Lilith tercatat di Casper:5000, Balthasar:5000, Balthasar:5001, Melchior:5000. Listener dibuat dalam loop karena nc-traditional mati setelah 1 koneksi.
+![Soal 2](img/jarkom5no7.png)
+
 
 ---
 
@@ -3269,15 +3288,7 @@ echo "/root/no8.sh siap"
 
 ### Hasil
 
-| Uji dari Lilith | Balasan | Exit code | Durasi |
-|---|---|---|---|
-| Pen-Pen :80 | Welcome to Pen-Pen | 0 | 0,0097 s |
-| Tokyo3-Core :80 | Welcome to Tokyo3-Core | 0 | 0,0084 s |
-| Tokyo3-Core :8080 | syifa imutz | 0 | 0,0049 s |
-| Pen-Pen :22 | – | 1 | 0,0048 s |
-| Tokyo3-Core :22 | – | 1 | 0,0048 s |
-
-Port 22 tidak punya listener → tujuan langsung membalas **TCP RST** → gagal seketika (exit 1, ±0,005 s), bukan menggantung. Menggantung hanya terjadi bila paket di-DROP firewall.
+![Soal 2](img/jarkom5no8.png)
 
 ---
 
@@ -3369,6 +3380,14 @@ ping -c 3 192.231.4.83
 ```
 
 ### Penjelasan gejala
+
+
+
+![Soal 2](img/jarkom5no9.png)
+![Soal 5](img/jarkom5no9%20(2).png)
+
+
+
 
 - **Armisael bisa ping gateway sendiri:** tujuan 192.231.4.81 adalah alamat lokal Shigeru → dicocokkan tabel `local` (rule prioritas 0) sebelum rule 90 dan tidak perlu forwarding, jadi sabotase tidak berpengaruh.
 - **Lilith tidak mendapat jawaban:** jalur harus diteruskan Shigeru dan terhalang 4 lapis (forwarding mati, tabel 100 unreachable, blackhole Dogma, default ke Makoto). Semua harus diperbaiki.
@@ -3468,6 +3487,9 @@ iptables -t nat -L POSTROUTING -n -v
 ---
 
 ## Kendala & Solusi
+
+![Soal 5](img/jarkom5no10.png)
+
 
 | Kendala | Penyebab | Solusi |
 |---|---|---|
