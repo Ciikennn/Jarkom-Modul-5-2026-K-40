@@ -3694,7 +3694,8 @@ iptables -L INPUT -n -v
 **Hasil:**
 ![Soal 13 Balthasar](img/soal_13_balthasar.png)
 ![Soal 13 Unit-01](img/soal_13_unit01.png)
-![Soal 13 Reject](img/soal_13_reject.png)
+![Soal 13 Reject Lilith](img/soal_13_reject_lilith.png)
+![Soal 13 Reject Melchior](img/soal_13_reject_melchior.png)
 
 
 ## Soal 14 - Jam kunjungan sang pinguin
@@ -3768,8 +3769,12 @@ nc -w 2 192.231.3.194 80 < /dev/null; echo "Exit code: $?"
 ```
 
 **Hasil:**
-![Soal 14 Jadwal Cocok](img/soal_14_cocok.png)
-![Soal 14 Jadwal Tidak Cocok](img/soal_14_tidak_cocok.png)
+![Soal 14 Jadwal Cocok Unit-01](img/soal_14_cocok_unit01.png)
+![Soal 14 Jadwal Cocok Lilith](img/soal_14_cocok_lilith.png)
+![Soal 14 Jadwal Cocok Spy](img/soal_14_cocok_spy.png)
+![Soal 14 Jadwal Tidak Cocok Unit-01](img/soal_14_tidak_cocok_unit01.png)
+![Soal 14 Jadwal Tidak Cocok Lilith](img/soal_14_tidak_cocok_lilith.png)
+![Soal 14 Jadwal Tidak Cocok Spy](img/soal_14_tidak_cocok_spy.png)
 
 
 ## Soal 15 - Banjir ping di pusat komando
@@ -3936,7 +3941,8 @@ iptables -t nat -L PREROUTING -n -v --line-numbers
 
 **Hasil:**
 ![Soal 17 Casper](img/soal_17_casper.png)
-![Soal 17 Penerima](img/soal_17_penerima.png)
+![Soal 17 Penerima Pen-Pen](img/soal_17_penerima_penpen.png)
+![Soal 17 Penerima Zeruel](img/soal_17_penerima_zeruel.png)
 ![Soal 17 Conntrack](img/soal_17_conntrack.png)
 
 
@@ -3990,7 +3996,9 @@ ping -c 3 8.8.8.8
 ```
 
 **Hasil:**
-![Soal 18 Pengujian](img/soal_18_test.png)
+![Soal 18 Casper](img/soal_18_casper.png)
+![Soal 18 Lilith](img/soal_18_lilith.png)
+![Soal 18 Zeruel](img/soal_18_zeruel.png)
 ![Soal 18 Shigeru](img/soal_18_shigeru.png)
 
 
@@ -4079,8 +4087,12 @@ echo "Halo Lilith dari Zeruel" | nc -w 2 192.231.4.74 9000; echo "Lilith:9000 ->
 ```
 
 **Hasil:**
-![Soal 19 Armisael](img/soal_19_armisael.png)
-![Soal 19 Zeruel](img/soal_19_zeruel.png)
+![Soal 19 Armisael Ping](img/soal_19_armisael_ping.png)
+![Soal 19 Armisael NC](img/soal_19_armisael_nc.png)
+![Soal 19 Zeruel Ping](img/soal_19_zeruel_ping.png)
+![Soal 19 Zeruel NC](img/soal_19_zeruel_nc.png)
+![Soal 19 Counter Zeruel](img/soal_19_counter_zeruel.png)
+![Soal 19 Counter Shigeru](img/soal_19_counter_shigeru.png)
 
 
 ## Soal 20 - Uji kebakaran Geofront
@@ -4155,6 +4167,11 @@ echo "Pemulihan 2 -> filter: $(iptables -S | wc -l) | nat: $(iptables -t nat -S 
 ```
 
 **Hasil:**
-![Soal 20 Gendo](img/soal_20_gendo.png)
-![Soal 20 Fuyutsuki](img/soal_20_fuyutsuki.png)
-![Soal 20 Casper](img/soal_20_casper.png)
+![Soal 20 Gendo Pemulihan](img/soal_20_gendo_1.png)
+![Soal 20 Gendo Ping](img/soal_20_gendo_2.png)
+![Soal 20 Gendo NAT](img/soal_20_gendo_3.png)
+![Soal 20 Fuyutsuki Pemulihan](img/soal_20_fuyutsuki_1.png)
+![Soal 20 Fuyutsuki DNAT](img/soal_20_fuyutsuki_2.png)
+![Soal 20 Fuyutsuki Uji NC](img/soal_20_fuyutsuki_3.png)
+![Soal 20 Casper Pemulihan](img/soal_20_casper_1.png)
+![Soal 20 Casper Uji Lilith](img/soal_20_casper_2.png)
