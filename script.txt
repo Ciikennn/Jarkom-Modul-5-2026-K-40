@@ -1,0 +1,3050 @@
+SOAL 2
+Gendo (Edit config: klik kanan > Edit config)
+# eth0 -> NAT1
+auto eth0
+iface eth0 inet dhcp
+
+# eth1 -> Switch-Cmd  (192.231.4.104/30)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.105
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth2 -> Fuyutsuki  (192.231.4.132/30)
+auto eth2
+iface eth2 inet static
+    address 192.231.4.133
+    netmask 255.255.255.252
+
+# eth3 -> Shigeru  (192.231.4.128/30)
+auto eth3
+iface eth3 inet static
+    address 192.231.4.129
+    netmask 255.255.255.252
+
+# eth4 -> Misato  (192.231.4.124/30)
+auto eth4
+iface eth4 inet static
+    address 192.231.4.125
+    netmask 255.255.255.252
+
+# eth5 -> Kaji  (192.231.4.120/30)
+auto eth5
+iface eth5 inet static
+    address 192.231.4.121
+    netmask 255.255.255.252
+
+# eth6 -> Asuka  (192.231.4.116/30)
+auto eth6
+iface eth6 inet static
+    address 192.231.4.117
+    netmask 255.255.255.252
+
+# eth7 -> Hikari  (192.231.4.112/30)
+auto eth7
+iface eth7 inet static
+    address 192.231.4.113
+    netmask 255.255.255.252
+
+# eth8 -> Yui  (192.231.4.108/30)
+auto eth8
+iface eth8 inet static
+    address 192.231.4.109
+    netmask 255.255.255.252
+
+Gendo (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Gendo: IP interface + IP forwarding
+
+echo "=== [Gendo] Konfigurasi IP ==="
+# eth0 -> NAT1 (DHCP)
+ip link set eth0 up
+if ! ip -4 addr show eth0 | grep -q inet; then
+  dhclient -v eth0 2>/dev/null || /gns3/bin/busybox udhcpc -i eth0 -q
+fi
+# eth1 -> Switch-Cmd
+ip link set eth1 up
+ip addr replace 192.231.4.105/30 dev eth1
+# eth2 -> Fuyutsuki
+ip link set eth2 up
+ip addr replace 192.231.4.133/30 dev eth2
+# eth3 -> Shigeru
+ip link set eth3 up
+ip addr replace 192.231.4.129/30 dev eth3
+# eth4 -> Misato
+ip link set eth4 up
+ip addr replace 192.231.4.125/30 dev eth4
+# eth5 -> Kaji
+ip link set eth5 up
+ip addr replace 192.231.4.121/30 dev eth5
+# eth6 -> Asuka
+ip link set eth6 up
+ip addr replace 192.231.4.117/30 dev eth6
+# eth7 -> Hikari
+ip link set eth7 up
+ip addr replace 192.231.4.113/30 dev eth7
+# eth8 -> Yui
+ip link set eth8 up
+ip addr replace 192.231.4.109/30 dev eth8
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.134 > /tmp/p.txt 2>&1 && echo "[OK]   Fuyutsuki (192.231.4.134)" || echo "[GAGAL] Fuyutsuki (192.231.4.134)"; tail -2 /tmp/p.txt | head -1
+ping -c 3 -W 1 192.231.4.130 > /tmp/p.txt 2>&1 && echo "[OK]   Shigeru (192.231.4.130)" || echo "[GAGAL] Shigeru (192.231.4.130)"; tail -2 /tmp/p.txt | head -1
+ping -c 3 -W 1 192.231.4.126 > /tmp/p.txt 2>&1 && echo "[OK]   Misato (192.231.4.126)" || echo "[GAGAL] Misato (192.231.4.126)"; tail -2 /tmp/p.txt | head -1
+ping -c 3 -W 1 192.231.4.122 > /tmp/p.txt 2>&1 && echo "[OK]   Kaji (192.231.4.122)" || echo "[GAGAL] Kaji (192.231.4.122)"; tail -2 /tmp/p.txt | head -1
+ping -c 3 -W 1 192.231.4.118 > /tmp/p.txt 2>&1 && echo "[OK]   Asuka (192.231.4.118)" || echo "[GAGAL] Asuka (192.231.4.118)"; tail -2 /tmp/p.txt | head -1
+ping -c 3 -W 1 192.231.4.114 > /tmp/p.txt 2>&1 && echo "[OK]   Hikari (192.231.4.114)" || echo "[GAGAL] Hikari (192.231.4.114)"; tail -2 /tmp/p.txt | head -1
+ping -c 3 -W 1 192.231.4.110 > /tmp/p.txt 2>&1 && echo "[OK]   Yui (192.231.4.110)" || echo "[GAGAL] Yui (192.231.4.110)"; tail -2 /tmp/p.txt | head -1
+echo "=== Default route dari NAT1 ==="
+ip route | grep default
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Yui (Edit config: klik kanan > Edit config)
+# eth0 -> Gendo  (192.231.4.108/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.110
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth1 -> Mari  (192.231.4.136/30)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.137
+    netmask 255.255.255.252
+
+# eth2 -> Rei  (192.231.4.140/30)
+auto eth2
+iface eth2 inet static
+    address 192.231.4.141
+    netmask 255.255.255.252
+
+# eth3 -> Shinji  (192.231.4.144/30)
+auto eth3
+iface eth3 inet static
+    address 192.231.4.145
+    netmask 255.255.255.252
+
+# eth4 -> Switch-Hangar  (192.231.3.0/25)
+auto eth4
+iface eth4 inet static
+    address 192.231.3.1
+    netmask 255.255.255.128
+
+Yui (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Yui: IP interface + IP forwarding
+
+echo "=== [Yui] Konfigurasi IP ==="
+# eth0 -> Gendo
+ip link set eth0 up
+ip addr replace 192.231.4.110/30 dev eth0
+# eth1 -> Mari
+ip link set eth1 up
+ip addr replace 192.231.4.137/30 dev eth1
+# eth2 -> Rei
+ip link set eth2 up
+ip addr replace 192.231.4.141/30 dev eth2
+# eth3 -> Shinji
+ip link set eth3 up
+ip addr replace 192.231.4.145/30 dev eth3
+# eth4 -> Switch-Hangar
+ip link set eth4 up
+ip addr replace 192.231.3.1/25 dev eth4
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.109 > /tmp/p.txt 2>&1 && echo "[OK]   Gendo (192.231.4.109)" || echo "[GAGAL] Gendo (192.231.4.109)"; tail -2 /tmp/p.txt | head -1
+ping -c 3 -W 1 192.231.4.138 > /tmp/p.txt 2>&1 && echo "[OK]   Mari (192.231.4.138)" || echo "[GAGAL] Mari (192.231.4.138)"; tail -2 /tmp/p.txt | head -1
+ping -c 3 -W 1 192.231.4.142 > /tmp/p.txt 2>&1 && echo "[OK]   Rei (192.231.4.142)" || echo "[GAGAL] Rei (192.231.4.142)"; tail -2 /tmp/p.txt | head -1
+ping -c 3 -W 1 192.231.4.146 > /tmp/p.txt 2>&1 && echo "[OK]   Shinji (192.231.4.146)" || echo "[GAGAL] Shinji (192.231.4.146)"; tail -2 /tmp/p.txt | head -1
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Hikari (Edit config: klik kanan > Edit config)
+# eth0 -> Gendo  (192.231.4.112/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.114
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth1 -> Kaworu  (192.231.4.148/30)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.149
+    netmask 255.255.255.252
+
+# eth2 -> Switch-Comm  (192.231.2.0/24)
+auto eth2
+iface eth2 inet static
+    address 192.231.2.1
+    netmask 255.255.255.0
+
+Hikari (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Hikari: IP interface + IP forwarding
+
+echo "=== [Hikari] Konfigurasi IP ==="
+# eth0 -> Gendo
+ip link set eth0 up
+ip addr replace 192.231.4.114/30 dev eth0
+# eth1 -> Kaworu
+ip link set eth1 up
+ip addr replace 192.231.4.149/30 dev eth1
+# eth2 -> Switch-Comm
+ip link set eth2 up
+ip addr replace 192.231.2.1/24 dev eth2
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.113 > /tmp/p.txt 2>&1 && echo "[OK]   Gendo (192.231.4.113)" || echo "[GAGAL] Gendo (192.231.4.113)"; tail -2 /tmp/p.txt | head -1
+ping -c 3 -W 1 192.231.4.150 > /tmp/p.txt 2>&1 && echo "[OK]   Kaworu (192.231.4.150)" || echo "[GAGAL] Kaworu (192.231.4.150)"; tail -2 /tmp/p.txt | head -1
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Asuka (Edit config: klik kanan > Edit config)
+# eth0 -> Gendo  (192.231.4.116/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.118
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth1 -> Ritsuko  (192.231.4.156/30)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.157
+    netmask 255.255.255.252
+
+# eth2 -> Kensuke  (192.231.4.152/30)
+auto eth2
+iface eth2 inet static
+    address 192.231.4.153
+    netmask 255.255.255.252
+
+# eth3 -> Switch-Archive  (192.231.4.96/30)
+auto eth3
+iface eth3 inet static
+    address 192.231.4.97
+    netmask 255.255.255.252
+
+Asuka (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Asuka: IP interface + IP forwarding
+
+echo "=== [Asuka] Konfigurasi IP ==="
+# eth0 -> Gendo
+ip link set eth0 up
+ip addr replace 192.231.4.118/30 dev eth0
+# eth1 -> Ritsuko
+ip link set eth1 up
+ip addr replace 192.231.4.157/30 dev eth1
+# eth2 -> Kensuke
+ip link set eth2 up
+ip addr replace 192.231.4.153/30 dev eth2
+# eth3 -> Switch-Archive
+ip link set eth3 up
+ip addr replace 192.231.4.97/30 dev eth3
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.117 > /tmp/p.txt 2>&1 && echo "[OK]   Gendo (192.231.4.117)" || echo "[GAGAL] Gendo (192.231.4.117)"; tail -2 /tmp/p.txt | head -1
+ping -c 3 -W 1 192.231.4.158 > /tmp/p.txt 2>&1 && echo "[OK]   Ritsuko (192.231.4.158)" || echo "[GAGAL] Ritsuko (192.231.4.158)"; tail -2 /tmp/p.txt | head -1
+ping -c 3 -W 1 192.231.4.154 > /tmp/p.txt 2>&1 && echo "[OK]   Kensuke (192.231.4.154)" || echo "[GAGAL] Kensuke (192.231.4.154)"; tail -2 /tmp/p.txt | head -1
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Kaji (Edit config: klik kanan > Edit config)
+# eth0 -> Gendo  (192.231.4.120/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.122
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth1 -> Switch-Intel  (192.231.4.100/30)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.101
+    netmask 255.255.255.252
+
+Kaji (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Kaji: IP interface + IP forwarding
+
+echo "=== [Kaji] Konfigurasi IP ==="
+# eth0 -> Gendo
+ip link set eth0 up
+ip addr replace 192.231.4.122/30 dev eth0
+# eth1 -> Switch-Intel
+ip link set eth1 up
+ip addr replace 192.231.4.101/30 dev eth1
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.121 > /tmp/p.txt 2>&1 && echo "[OK]   Gendo (192.231.4.121)" || echo "[GAGAL] Gendo (192.231.4.121)"; tail -2 /tmp/p.txt | head -1
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Misato (Edit config: klik kanan > Edit config)
+# eth0 -> Gendo  (192.231.4.124/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.126
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth1 -> Switch-Cage  (192.231.4.64/29)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.65
+    netmask 255.255.255.248
+
+Misato (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Misato: IP interface + IP forwarding
+
+echo "=== [Misato] Konfigurasi IP ==="
+# eth0 -> Gendo
+ip link set eth0 up
+ip addr replace 192.231.4.126/30 dev eth0
+# eth1 -> Switch-Cage
+ip link set eth1 up
+ip addr replace 192.231.4.65/29 dev eth1
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.125 > /tmp/p.txt 2>&1 && echo "[OK]   Gendo (192.231.4.125)" || echo "[GAGAL] Gendo (192.231.4.125)"; tail -2 /tmp/p.txt | head -1
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Shigeru (Edit config: klik kanan > Edit config)
+# eth0 -> Gendo  (192.231.4.128/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.130
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth1 -> Makoto  (192.231.4.160/30)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.161
+    netmask 255.255.255.252
+
+# eth2 -> Switch-Monolith  (192.231.4.80/29)
+auto eth2
+iface eth2 inet static
+    address 192.231.4.81
+    netmask 255.255.255.248
+
+Shigeru (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Shigeru: IP interface + IP forwarding
+
+echo "=== [Shigeru] Konfigurasi IP ==="
+# eth0 -> Gendo
+ip link set eth0 up
+ip addr replace 192.231.4.130/30 dev eth0
+# eth1 -> Makoto
+ip link set eth1 up
+ip addr replace 192.231.4.161/30 dev eth1
+# eth2 -> Switch-Monolith
+ip link set eth2 up
+ip addr replace 192.231.4.81/29 dev eth2
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.129 > /tmp/p.txt 2>&1 && echo "[OK]   Gendo (192.231.4.129)" || echo "[GAGAL] Gendo (192.231.4.129)"; tail -2 /tmp/p.txt | head -1
+ping -c 3 -W 1 192.231.4.162 > /tmp/p.txt 2>&1 && echo "[OK]   Makoto (192.231.4.162)" || echo "[GAGAL] Makoto (192.231.4.162)"; tail -2 /tmp/p.txt | head -1
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Fuyutsuki (Edit config: klik kanan > Edit config)
+# eth0 -> Gendo  (192.231.4.132/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.134
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth1 -> Maya  (192.231.4.164/30)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.165
+    netmask 255.255.255.252
+
+# eth2 -> Toji  (192.231.4.168/30)
+auto eth2
+iface eth2 inet static
+    address 192.231.4.169
+    netmask 255.255.255.252
+
+# eth3 -> Switch-Terminal  (192.231.4.56/29)
+auto eth3
+iface eth3 inet static
+    address 192.231.4.57
+    netmask 255.255.255.248
+
+Fuyutsuki (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Fuyutsuki: IP interface + IP forwarding
+
+echo "=== [Fuyutsuki] Konfigurasi IP ==="
+# eth0 -> Gendo
+ip link set eth0 up
+ip addr replace 192.231.4.134/30 dev eth0
+# eth1 -> Maya
+ip link set eth1 up
+ip addr replace 192.231.4.165/30 dev eth1
+# eth2 -> Toji
+ip link set eth2 up
+ip addr replace 192.231.4.169/30 dev eth2
+# eth3 -> Switch-Terminal
+ip link set eth3 up
+ip addr replace 192.231.4.57/29 dev eth3
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.133 > /tmp/p.txt 2>&1 && echo "[OK]   Gendo (192.231.4.133)" || echo "[GAGAL] Gendo (192.231.4.133)"; tail -2 /tmp/p.txt | head -1
+ping -c 3 -W 1 192.231.4.166 > /tmp/p.txt 2>&1 && echo "[OK]   Maya (192.231.4.166)" || echo "[GAGAL] Maya (192.231.4.166)"; tail -2 /tmp/p.txt | head -1
+ping -c 3 -W 1 192.231.4.170 > /tmp/p.txt 2>&1 && echo "[OK]   Toji (192.231.4.170)" || echo "[GAGAL] Toji (192.231.4.170)"; tail -2 /tmp/p.txt | head -1
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Mari (Edit config: klik kanan > Edit config)
+# eth0 -> Yui  (192.231.4.136/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.138
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth1 -> Switch-Dock  (192.231.4.32/28)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.33
+    netmask 255.255.255.240
+
+Mari (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Mari: IP interface + IP forwarding
+
+echo "=== [Mari] Konfigurasi IP ==="
+# eth0 -> Yui
+ip link set eth0 up
+ip addr replace 192.231.4.138/30 dev eth0
+# eth1 -> Switch-Dock
+ip link set eth1 up
+ip addr replace 192.231.4.33/28 dev eth1
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.137 > /tmp/p.txt 2>&1 && echo "[OK]   Yui (192.231.4.137)" || echo "[GAGAL] Yui (192.231.4.137)"; tail -2 /tmp/p.txt | head -1
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Rei (Edit config: klik kanan > Edit config)
+# eth0 -> Yui  (192.231.4.140/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.142
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth1 -> Switch-Quarters  (192.231.0.0/23)
+auto eth1
+iface eth1 inet static
+    address 192.231.0.1
+    netmask 255.255.254.0
+
+Rei (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Rei: IP interface + IP forwarding
+
+echo "=== [Rei] Konfigurasi IP ==="
+# eth0 -> Yui
+ip link set eth0 up
+ip addr replace 192.231.4.142/30 dev eth0
+# eth1 -> Switch-Quarters
+ip link set eth1 up
+ip addr replace 192.231.0.1/23 dev eth1
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.141 > /tmp/p.txt 2>&1 && echo "[OK]   Yui (192.231.4.141)" || echo "[GAGAL] Yui (192.231.4.141)"; tail -2 /tmp/p.txt | head -1
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Shinji (Edit config: klik kanan > Edit config)
+# eth0 -> Yui  (192.231.4.144/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.146
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth1 -> Switch-Garden  (192.231.4.0/27)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.1
+    netmask 255.255.255.224
+
+Shinji (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Shinji: IP interface + IP forwarding
+
+echo "=== [Shinji] Konfigurasi IP ==="
+# eth0 -> Yui
+ip link set eth0 up
+ip addr replace 192.231.4.146/30 dev eth0
+# eth1 -> Switch-Garden
+ip link set eth1 up
+ip addr replace 192.231.4.1/27 dev eth1
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.145 > /tmp/p.txt 2>&1 && echo "[OK]   Yui (192.231.4.145)" || echo "[GAGAL] Yui (192.231.4.145)"; tail -2 /tmp/p.txt | head -1
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Kaworu (Edit config: klik kanan > Edit config)
+# eth0 -> Hikari  (192.231.4.148/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.150
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth1 -> Switch-Relay  (192.231.3.224/27)
+auto eth1
+iface eth1 inet static
+    address 192.231.3.225
+    netmask 255.255.255.224
+
+Kaworu (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Kaworu: IP interface + IP forwarding
+
+echo "=== [Kaworu] Konfigurasi IP ==="
+# eth0 -> Hikari
+ip link set eth0 up
+ip addr replace 192.231.4.150/30 dev eth0
+# eth1 -> Switch-Relay
+ip link set eth1 up
+ip addr replace 192.231.3.225/27 dev eth1
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.149 > /tmp/p.txt 2>&1 && echo "[OK]   Hikari (192.231.4.149)" || echo "[GAGAL] Hikari (192.231.4.149)"; tail -2 /tmp/p.txt | head -1
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Kensuke (Edit config: klik kanan > Edit config)
+# eth0 -> Asuka  (192.231.4.152/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.154
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth1 -> Switch-Bunker  (192.231.3.128/26)
+auto eth1
+iface eth1 inet static
+    address 192.231.3.129
+    netmask 255.255.255.192
+
+Kensuke (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Kensuke: IP interface + IP forwarding
+
+echo "=== [Kensuke] Konfigurasi IP ==="
+# eth0 -> Asuka
+ip link set eth0 up
+ip addr replace 192.231.4.154/30 dev eth0
+# eth1 -> Switch-Bunker
+ip link set eth1 up
+ip addr replace 192.231.3.129/26 dev eth1
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.153 > /tmp/p.txt 2>&1 && echo "[OK]   Asuka (192.231.4.153)" || echo "[GAGAL] Asuka (192.231.4.153)"; tail -2 /tmp/p.txt | head -1
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Ritsuko (Edit config: klik kanan > Edit config)
+# eth0 -> Asuka  (192.231.4.156/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.158
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth1 -> Switch-Lab  (192.231.4.48/29)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.49
+    netmask 255.255.255.248
+
+Ritsuko (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Ritsuko: IP interface + IP forwarding
+
+echo "=== [Ritsuko] Konfigurasi IP ==="
+# eth0 -> Asuka
+ip link set eth0 up
+ip addr replace 192.231.4.158/30 dev eth0
+# eth1 -> Switch-Lab
+ip link set eth1 up
+ip addr replace 192.231.4.49/29 dev eth1
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.157 > /tmp/p.txt 2>&1 && echo "[OK]   Asuka (192.231.4.157)" || echo "[GAGAL] Asuka (192.231.4.157)"; tail -2 /tmp/p.txt | head -1
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Makoto (Edit config: klik kanan > Edit config)
+# eth0 -> Shigeru  (192.231.4.160/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.162
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth1 -> Switch-Radar  (192.231.4.88/29)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.89
+    netmask 255.255.255.248
+
+Makoto (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Makoto: IP interface + IP forwarding
+
+echo "=== [Makoto] Konfigurasi IP ==="
+# eth0 -> Shigeru
+ip link set eth0 up
+ip addr replace 192.231.4.162/30 dev eth0
+# eth1 -> Switch-Radar
+ip link set eth1 up
+ip addr replace 192.231.4.89/29 dev eth1
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.161 > /tmp/p.txt 2>&1 && echo "[OK]   Shigeru (192.231.4.161)" || echo "[GAGAL] Shigeru (192.231.4.161)"; tail -2 /tmp/p.txt | head -1
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Maya (Edit config: klik kanan > Edit config)
+# eth0 -> Fuyutsuki  (192.231.4.164/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.166
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth1 -> Switch-Medic  (192.231.3.192/27)
+auto eth1
+iface eth1 inet static
+    address 192.231.3.193
+    netmask 255.255.255.224
+
+Maya (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Maya: IP interface + IP forwarding
+
+echo "=== [Maya] Konfigurasi IP ==="
+# eth0 -> Fuyutsuki
+ip link set eth0 up
+ip addr replace 192.231.4.166/30 dev eth0
+# eth1 -> Switch-Medic
+ip link set eth1 up
+ip addr replace 192.231.3.193/27 dev eth1
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.165 > /tmp/p.txt 2>&1 && echo "[OK]   Fuyutsuki (192.231.4.165)" || echo "[GAGAL] Fuyutsuki (192.231.4.165)"; tail -2 /tmp/p.txt | head -1
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Toji (Edit config: klik kanan > Edit config)
+# eth0 -> Fuyutsuki  (192.231.4.168/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.170
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth1 -> Switch-Dogma  (192.231.4.72/29)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.73
+    netmask 255.255.255.248
+
+Toji (console)
+cat > /root/no2.sh << 'EOF'
+#!/bin/bash
+# Soal 2 - Toji: IP interface + IP forwarding
+
+echo "=== [Toji] Konfigurasi IP ==="
+# eth0 -> Fuyutsuki
+ip link set eth0 up
+ip addr replace 192.231.4.170/30 dev eth0
+# eth1 -> Switch-Dogma
+ip link set eth1 up
+ip addr replace 192.231.4.73/29 dev eth1
+
+# IP forwarding
+sysctl -w net.ipv4.ip_forward=1
+
+echo "=== ip -br a ==="
+ip -br a
+
+echo "=== ip_forward = $(cat /proc/sys/net/ipv4/ip_forward) ==="
+
+echo "=== Uji ping ke router tetangga ==="
+ping -c 3 -W 1 192.231.4.169 > /tmp/p.txt 2>&1 && echo "[OK]   Fuyutsuki (192.231.4.169)" || echo "[GAGAL] Fuyutsuki (192.231.4.169)"; tail -2 /tmp/p.txt | head -1
+EOF
+chmod +x /root/no2.sh
+/root/no2.sh
+
+Start semua router, lalu jalankan uji di setiap router
+/root/no2.sh
+
+
+SOAL 3
+Gendo (Edit config: klik kanan > Edit config)
+# eth0 -> NAT1
+auto eth0
+iface eth0 inet dhcp
+
+# eth1 -> Switch-Cmd  (192.231.4.104/30)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.105
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# eth2 -> Fuyutsuki  (192.231.4.132/30)
+auto eth2
+iface eth2 inet static
+    address 192.231.4.133
+    netmask 255.255.255.252
+    up ip route add 192.231.3.192/27 via 192.231.4.134
+    up ip route add 192.231.4.56/29 via 192.231.4.134
+    up ip route add 192.231.4.72/29 via 192.231.4.134
+    up ip route add 192.231.4.164/30 via 192.231.4.134
+    up ip route add 192.231.4.168/30 via 192.231.4.134
+
+# eth3 -> Shigeru  (192.231.4.128/30)
+auto eth3
+iface eth3 inet static
+    address 192.231.4.129
+    netmask 255.255.255.252
+    up ip route add 192.231.4.80/28 via 192.231.4.130
+    up ip route add 192.231.4.160/30 via 192.231.4.130
+
+# eth4 -> Misato  (192.231.4.124/30)
+auto eth4
+iface eth4 inet static
+    address 192.231.4.125
+    netmask 255.255.255.252
+    up ip route add 192.231.4.64/29 via 192.231.4.126
+
+# eth5 -> Kaji  (192.231.4.120/30)
+auto eth5
+iface eth5 inet static
+    address 192.231.4.121
+    netmask 255.255.255.252
+    up ip route add 192.231.4.100/30 via 192.231.4.122
+
+# eth6 -> Asuka  (192.231.4.116/30)
+auto eth6
+iface eth6 inet static
+    address 192.231.4.117
+    netmask 255.255.255.252
+    up ip route add 192.231.3.128/26 via 192.231.4.118
+    up ip route add 192.231.4.48/29 via 192.231.4.118
+    up ip route add 192.231.4.96/30 via 192.231.4.118
+    up ip route add 192.231.4.152/29 via 192.231.4.118
+
+# eth7 -> Hikari  (192.231.4.112/30)
+auto eth7
+iface eth7 inet static
+    address 192.231.4.113
+    netmask 255.255.255.252
+    up ip route add 192.231.2.0/24 via 192.231.4.114
+    up ip route add 192.231.3.224/27 via 192.231.4.114
+    up ip route add 192.231.4.148/30 via 192.231.4.114
+
+# eth8 -> Yui  (192.231.4.108/30)
+auto eth8
+iface eth8 inet static
+    address 192.231.4.109
+    netmask 255.255.255.252
+    up ip route add 192.231.0.0/23 via 192.231.4.110
+    up ip route add 192.231.3.0/25 via 192.231.4.110
+    up ip route add 192.231.4.0/27 via 192.231.4.110
+    up ip route add 192.231.4.32/28 via 192.231.4.110
+    up ip route add 192.231.4.136/29 via 192.231.4.110
+    up ip route add 192.231.4.144/30 via 192.231.4.110
+
+Gendo (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Gendo: routing statis
+
+echo "=== [Gendo] Routing statis ==="
+# default route ke NAT1 berasal dari DHCP (eth0)
+if ! ip route | grep -q '^default'; then
+  echo 'Default route belum ada, minta DHCP ke NAT1...'
+  dhclient -v eth0 2>/dev/null || /gns3/bin/busybox udhcpc -i eth0 -q
+fi
+# subnet di bawah Fuyutsuki (eth2)
+ip route replace 192.231.3.192/27 via 192.231.4.134
+ip route replace 192.231.4.56/29 via 192.231.4.134
+ip route replace 192.231.4.72/29 via 192.231.4.134
+ip route replace 192.231.4.164/30 via 192.231.4.134
+ip route replace 192.231.4.168/30 via 192.231.4.134
+# subnet di bawah Shigeru (eth3)
+ip route replace 192.231.4.80/28 via 192.231.4.130
+ip route replace 192.231.4.160/30 via 192.231.4.130
+# subnet di bawah Misato (eth4)
+ip route replace 192.231.4.64/29 via 192.231.4.126
+# subnet di bawah Kaji (eth5)
+ip route replace 192.231.4.100/30 via 192.231.4.122
+# subnet di bawah Asuka (eth6)
+ip route replace 192.231.3.128/26 via 192.231.4.118
+ip route replace 192.231.4.48/29 via 192.231.4.118
+ip route replace 192.231.4.96/30 via 192.231.4.118
+ip route replace 192.231.4.152/29 via 192.231.4.118
+# subnet di bawah Hikari (eth7)
+ip route replace 192.231.2.0/24 via 192.231.4.114
+ip route replace 192.231.3.224/27 via 192.231.4.114
+ip route replace 192.231.4.148/30 via 192.231.4.114
+# subnet di bawah Yui (eth8)
+ip route replace 192.231.0.0/23 via 192.231.4.110
+ip route replace 192.231.3.0/25 via 192.231.4.110
+ip route replace 192.231.4.0/27 via 192.231.4.110
+ip route replace 192.231.4.32/28 via 192.231.4.110
+ip route replace 192.231.4.136/29 via 192.231.4.110
+ip route replace 192.231.4.144/30 via 192.231.4.110
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 22 + default DHCP ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Yui (Edit config: klik kanan > Edit config)
+# eth0 -> Gendo  (192.231.4.108/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.110
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route add default via 192.231.4.109
+
+# eth1 -> Mari  (192.231.4.136/30)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.137
+    netmask 255.255.255.252
+    up ip route add 192.231.4.32/28 via 192.231.4.138
+
+# eth2 -> Rei  (192.231.4.140/30)
+auto eth2
+iface eth2 inet static
+    address 192.231.4.141
+    netmask 255.255.255.252
+    up ip route add 192.231.0.0/23 via 192.231.4.142
+
+# eth3 -> Shinji  (192.231.4.144/30)
+auto eth3
+iface eth3 inet static
+    address 192.231.4.145
+    netmask 255.255.255.252
+    up ip route add 192.231.4.0/27 via 192.231.4.146
+
+# eth4 -> Switch-Hangar  (192.231.3.0/25)
+auto eth4
+iface eth4 inet static
+    address 192.231.3.1
+    netmask 255.255.255.128
+
+Yui (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Yui: routing statis
+
+echo "=== [Yui] Routing statis ==="
+# default route ke atas (Gendo)
+ip route replace default via 192.231.4.109
+# subnet di bawah Mari (eth1)
+ip route replace 192.231.4.32/28 via 192.231.4.138
+# subnet di bawah Rei (eth2)
+ip route replace 192.231.0.0/23 via 192.231.4.142
+# subnet di bawah Shinji (eth3)
+ip route replace 192.231.4.0/27 via 192.231.4.146
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 4 ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Hikari (Edit config: klik kanan > Edit config)
+# eth0 -> Gendo  (192.231.4.112/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.114
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route add default via 192.231.4.113
+
+# eth1 -> Kaworu  (192.231.4.148/30)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.149
+    netmask 255.255.255.252
+    up ip route add 192.231.3.224/27 via 192.231.4.150
+
+# eth2 -> Switch-Comm  (192.231.2.0/24)
+auto eth2
+iface eth2 inet static
+    address 192.231.2.1
+    netmask 255.255.255.0
+
+Hikari (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Hikari: routing statis
+
+echo "=== [Hikari] Routing statis ==="
+# default route ke atas (Gendo)
+ip route replace default via 192.231.4.113
+# subnet di bawah Kaworu (eth1)
+ip route replace 192.231.3.224/27 via 192.231.4.150
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 2 ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Asuka (Edit config: klik kanan > Edit config)
+# eth0 -> Gendo  (192.231.4.116/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.118
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route add default via 192.231.4.117
+
+# eth1 -> Ritsuko  (192.231.4.156/30)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.157
+    netmask 255.255.255.252
+    up ip route add 192.231.4.48/29 via 192.231.4.158
+
+# eth2 -> Kensuke  (192.231.4.152/30)
+auto eth2
+iface eth2 inet static
+    address 192.231.4.153
+    netmask 255.255.255.252
+    up ip route add 192.231.3.128/26 via 192.231.4.154
+
+# eth3 -> Switch-Archive  (192.231.4.96/30)
+auto eth3
+iface eth3 inet static
+    address 192.231.4.97
+    netmask 255.255.255.252
+
+Asuka (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Asuka: routing statis
+
+echo "=== [Asuka] Routing statis ==="
+# default route ke atas (Gendo)
+ip route replace default via 192.231.4.117
+# subnet di bawah Ritsuko (eth1)
+ip route replace 192.231.4.48/29 via 192.231.4.158
+# subnet di bawah Kensuke (eth2)
+ip route replace 192.231.3.128/26 via 192.231.4.154
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 3 ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Kaji (Edit config: klik kanan > Edit config)
+# eth0 -> Gendo  (192.231.4.120/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.122
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route add default via 192.231.4.121
+
+# eth1 -> Switch-Intel  (192.231.4.100/30)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.101
+    netmask 255.255.255.252
+
+Kaji (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Kaji: routing statis
+
+echo "=== [Kaji] Routing statis ==="
+# default route ke atas (Gendo)
+ip route replace default via 192.231.4.121
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 1 ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Misato (Edit config: klik kanan > Edit config)
+# eth0 -> Gendo  (192.231.4.124/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.126
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route add default via 192.231.4.125
+
+# eth1 -> Switch-Cage  (192.231.4.64/29)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.65
+    netmask 255.255.255.248
+
+Misato (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Misato: routing statis
+
+echo "=== [Misato] Routing statis ==="
+# default route ke atas (Gendo)
+ip route replace default via 192.231.4.125
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 1 ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Shigeru (Edit config: klik kanan > Edit config)
+# eth0 -> Gendo  (192.231.4.128/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.130
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route add default via 192.231.4.129
+
+# eth1 -> Makoto  (192.231.4.160/30)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.161
+    netmask 255.255.255.252
+    up ip route add 192.231.4.88/29 via 192.231.4.162
+
+# eth2 -> Switch-Monolith  (192.231.4.80/29)
+auto eth2
+iface eth2 inet static
+    address 192.231.4.81
+    netmask 255.255.255.248
+
+Shigeru (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Shigeru: routing statis
+
+echo "=== [Shigeru] Routing statis ==="
+# default route ke atas (Gendo)
+ip route replace default via 192.231.4.129
+# subnet di bawah Makoto (eth1)
+ip route replace 192.231.4.88/29 via 192.231.4.162
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 2 ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Fuyutsuki (Edit config: klik kanan > Edit config)
+# eth0 -> Gendo  (192.231.4.132/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.134
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route add default via 192.231.4.133
+
+# eth1 -> Maya  (192.231.4.164/30)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.165
+    netmask 255.255.255.252
+    up ip route add 192.231.3.192/27 via 192.231.4.166
+
+# eth2 -> Toji  (192.231.4.168/30)
+auto eth2
+iface eth2 inet static
+    address 192.231.4.169
+    netmask 255.255.255.252
+    up ip route add 192.231.4.72/29 via 192.231.4.170
+
+# eth3 -> Switch-Terminal  (192.231.4.56/29)
+auto eth3
+iface eth3 inet static
+    address 192.231.4.57
+    netmask 255.255.255.248
+
+Fuyutsuki (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Fuyutsuki: routing statis
+
+echo "=== [Fuyutsuki] Routing statis ==="
+# default route ke atas (Gendo)
+ip route replace default via 192.231.4.133
+# subnet di bawah Maya (eth1)
+ip route replace 192.231.3.192/27 via 192.231.4.166
+# subnet di bawah Toji (eth2)
+ip route replace 192.231.4.72/29 via 192.231.4.170
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 3 ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Mari (Edit config: klik kanan > Edit config)
+# eth0 -> Yui  (192.231.4.136/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.138
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route add default via 192.231.4.137
+
+# eth1 -> Switch-Dock  (192.231.4.32/28)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.33
+    netmask 255.255.255.240
+
+Mari (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Mari: routing statis
+
+echo "=== [Mari] Routing statis ==="
+# default route ke atas (Yui)
+ip route replace default via 192.231.4.137
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 1 ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Rei (Edit config: klik kanan > Edit config)
+# eth0 -> Yui  (192.231.4.140/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.142
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route add default via 192.231.4.141
+
+# eth1 -> Switch-Quarters  (192.231.0.0/23)
+auto eth1
+iface eth1 inet static
+    address 192.231.0.1
+    netmask 255.255.254.0
+
+Rei (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Rei: routing statis
+
+echo "=== [Rei] Routing statis ==="
+# default route ke atas (Yui)
+ip route replace default via 192.231.4.141
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 1 ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Shinji (Edit config: klik kanan > Edit config)
+# eth0 -> Yui  (192.231.4.144/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.146
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route add default via 192.231.4.145
+
+# eth1 -> Switch-Garden  (192.231.4.0/27)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.1
+    netmask 255.255.255.224
+
+Shinji (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Shinji: routing statis
+
+echo "=== [Shinji] Routing statis ==="
+# default route ke atas (Yui)
+ip route replace default via 192.231.4.145
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 1 ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Kaworu (Edit config: klik kanan > Edit config)
+# eth0 -> Hikari  (192.231.4.148/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.150
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route add default via 192.231.4.149
+
+# eth1 -> Switch-Relay  (192.231.3.224/27)
+auto eth1
+iface eth1 inet static
+    address 192.231.3.225
+    netmask 255.255.255.224
+
+Kaworu (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Kaworu: routing statis
+
+echo "=== [Kaworu] Routing statis ==="
+# default route ke atas (Hikari)
+ip route replace default via 192.231.4.149
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 1 ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Kensuke (Edit config: klik kanan > Edit config)
+# eth0 -> Asuka  (192.231.4.152/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.154
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route add default via 192.231.4.153
+
+# eth1 -> Switch-Bunker  (192.231.3.128/26)
+auto eth1
+iface eth1 inet static
+    address 192.231.3.129
+    netmask 255.255.255.192
+
+Kensuke (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Kensuke: routing statis
+
+echo "=== [Kensuke] Routing statis ==="
+# default route ke atas (Asuka)
+ip route replace default via 192.231.4.153
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 1 ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Ritsuko (Edit config: klik kanan > Edit config)
+# eth0 -> Asuka  (192.231.4.156/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.158
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route add default via 192.231.4.157
+
+# eth1 -> Switch-Lab  (192.231.4.48/29)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.49
+    netmask 255.255.255.248
+
+Ritsuko (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Ritsuko: routing statis
+
+echo "=== [Ritsuko] Routing statis ==="
+# default route ke atas (Asuka)
+ip route replace default via 192.231.4.157
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 1 ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Makoto (Edit config: klik kanan > Edit config)
+# eth0 -> Shigeru  (192.231.4.160/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.162
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route add default via 192.231.4.161
+
+# eth1 -> Switch-Radar  (192.231.4.88/29)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.89
+    netmask 255.255.255.248
+
+Makoto (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Makoto: routing statis
+
+echo "=== [Makoto] Routing statis ==="
+# default route ke atas (Shigeru)
+ip route replace default via 192.231.4.161
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 1 ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Maya (Edit config: klik kanan > Edit config)
+# eth0 -> Fuyutsuki  (192.231.4.164/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.166
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route add default via 192.231.4.165
+
+# eth1 -> Switch-Medic  (192.231.3.192/27)
+auto eth1
+iface eth1 inet static
+    address 192.231.3.193
+    netmask 255.255.255.224
+
+Maya (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Maya: routing statis
+
+echo "=== [Maya] Routing statis ==="
+# default route ke atas (Fuyutsuki)
+ip route replace default via 192.231.4.165
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 1 ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Toji (Edit config: klik kanan > Edit config)
+# eth0 -> Fuyutsuki  (192.231.4.168/30)
+auto eth0
+iface eth0 inet static
+    address 192.231.4.170
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route add default via 192.231.4.169
+
+# eth1 -> Switch-Dogma  (192.231.4.72/29)
+auto eth1
+iface eth1 inet static
+    address 192.231.4.73
+    netmask 255.255.255.248
+
+Toji (console)
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Toji: routing statis
+
+echo "=== [Toji] Routing statis ==="
+# default route ke atas (Fuyutsuki)
+ip route replace default via 192.231.4.169
+
+echo "=== ip route ==="
+ip route
+echo "=== Jumlah rute statis yang ditambahkan: 1 ==="
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Lilith
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Lilith: IP & gateway SEMENTARA untuk uji routing
+
+ip link set eth0 up
+ip addr replace 192.231.4.74/29 dev eth0
+ip route replace default via 192.231.4.73
+echo "=== ip -br a ==="
+ip -br a
+echo "=== ip route ==="
+ip route
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Sachiel
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Sachiel: IP & gateway SEMENTARA untuk uji routing
+
+ip link set eth0 up
+ip addr replace 192.231.3.130/26 dev eth0
+ip route replace default via 192.231.3.129
+echo "=== ip -br a ==="
+ip -br a
+echo "=== ip route ==="
+ip route
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Comm-Net
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Comm-Net: IP & gateway SEMENTARA untuk uji routing
+
+ip link set eth0 up
+ip addr replace 192.231.2.2/24 dev eth0
+ip route replace default via 192.231.2.1
+echo "=== ip -br a ==="
+ip -br a
+echo "=== ip route ==="
+ip route
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+Armisael
+cat > /root/no3.sh << 'EOF'
+#!/bin/bash
+# Soal 3 - Armisael: IP & gateway SEMENTARA untuk uji routing
+
+ip link set eth0 up
+ip addr replace 192.231.4.83/29 dev eth0
+ip route replace default via 192.231.4.81
+echo "=== ip -br a ==="
+ip -br a
+echo "=== ip route ==="
+ip route
+
+echo "=== Uji: Armisael ping ke Lilith, Sachiel, Comm-Net ==="
+echo "--- ping Lilith (192.231.4.74) ---"
+ping -c 3 192.231.4.74
+echo "--- ping Sachiel (192.231.3.130) ---"
+ping -c 3 192.231.3.130
+echo "--- ping Comm-Net (192.231.2.2) ---"
+ping -c 3 192.231.2.2
+
+echo "=== traceroute ke Lilith ==="
+command -v traceroute >/dev/null && traceroute -n 192.231.4.74 || echo 'traceroute tidak tersedia'
+EOF
+chmod +x /root/no3.sh
+/root/no3.sh
+
+
+SOAL 4
+Gendo
+cat > /root/no4.sh << 'EOF'
+#!/bin/bash
+# Soal 4 - Gendo: NAT ke internet lewat NAT1 + DNS
+
+PREFIX="192.231.0.0/16"   # prefix internal kelompok K40
+WAN="eth0"                # interface ke NAT1 (IP dari DHCP, bisa berganti)
+
+echo "=== [Gendo] Pastikan eth0 punya IP & default route dari NAT1 ==="
+if ! ip route | grep -q '^default'; then
+  dhclient -v $WAN 2>/dev/null || /gns3/bin/busybox udhcpc -i $WAN -q
+fi
+ip -br a show $WAN
+ip route | grep default
+
+echo "=== DNS Gendo ==="
+printf "nameserver 8.8.8.8\nnameserver 192.168.122.1\n" > /etc/resolv.conf
+cat /etc/resolv.conf
+
+echo "=== NAT (MASQUERADE) ==="
+command -v iptables >/dev/null || { apt-get update && apt-get install -y iptables; }
+# MASQUERADE: otomatis pakai IP eth0 saat ini -> tidak perlu diubah bila IP NAT1 berganti
+# -s PREFIX -o WAN: hanya traffic internal yang KELUAR ke NAT1 yang diterjemahkan,
+#                   traffic antar-LAN tidak kena NAT (alamat asli tetap)
+iptables -t nat -C POSTROUTING -s $PREFIX -o $WAN -j MASQUERADE 2>/dev/null || \
+iptables -t nat -A POSTROUTING -s $PREFIX -o $WAN -j MASQUERADE
+
+iptables -t nat -L POSTROUTING -n -v --line-numbers
+
+echo "=== Uji dari Gendo ==="
+ping -c 2 8.8.8.8
+ping -c 2 deb.debian.org
+EOF
+chmod +x /root/no4.sh
+/root/no4.sh
+
+Router lain
+cat > /root/no4.sh << 'EOF'
+#!/bin/bash
+# Soal 4 - DNS resolver (internet lewat NAT di Gendo)
+printf "nameserver 8.8.8.8\nnameserver 192.168.122.1\n" > /etc/resolv.conf
+echo "=== [$(hostname)] /etc/resolv.conf ==="
+cat /etc/resolv.conf
+echo "=== Uji internet ==="
+ping -c 2 8.8.8.8
+ping -c 2 deb.debian.org
+EOF
+chmod +x /root/no4.sh
+/root/no4.sh
+
+Lilith
+cat > /root/no4.sh << 'EOF'
+#!/bin/bash
+# Soal 4 - Lilith: DNS + uji internet (IP sementara dari no. 3)
+ip addr replace 192.231.4.74/29 dev eth0
+ip route replace default via 192.231.4.73
+printf "nameserver 8.8.8.8\nnameserver 192.168.122.1\n" > /etc/resolv.conf
+echo "=== [Lilith] resolv.conf ==="
+cat /etc/resolv.conf
+echo "=== ping 8.8.8.8 ==="
+ping -c 3 8.8.8.8
+echo "=== ping deb.debian.org ==="
+ping -c 3 deb.debian.org
+EOF
+chmod +x /root/no4.sh
+/root/no4.sh
+
+Armisael
+cat > /root/no4.sh << 'EOF'
+#!/bin/bash
+# Soal 4 - Armisael: DNS + uji internet (IP sementara dari no. 3)
+ip addr replace 192.231.4.83/29 dev eth0
+ip route replace default via 192.231.4.81
+printf "nameserver 8.8.8.8\nnameserver 192.168.122.1\n" > /etc/resolv.conf
+echo "=== [Armisael] resolv.conf ==="
+cat /etc/resolv.conf
+echo "=== ping 8.8.8.8 ==="
+ping -c 3 8.8.8.8
+echo "=== ping deb.debian.org ==="
+ping -c 3 deb.debian.org
+EOF
+chmod +x /root/no4.sh
+/root/no4.sh
+
+Gendo
+iptables -t nat -L POSTROUTING -n -v
+
+
+SOAL 5
+Gendo
+cat > /root/gendo.sh << 'EOF'
+#!/bin/bash
+# gendo.sh - Konfigurasi lengkap Gendo (Soal 2, 3, 4, 5) - K40
+PREFIX="192.231.0.0/16"   # prefix internal
+WAN="eth0"                # ke NAT1
+
+########## SOAL 2: IP interface + IP forwarding ##########
+echo "=== [Soal 2] IP interface ==="
+ip link set eth0 up
+ip addr replace 192.231.4.105/30 dev eth1   # Switch-Cmd
+ip addr replace 192.231.4.133/30 dev eth2   # Fuyutsuki
+ip addr replace 192.231.4.129/30 dev eth3   # Shigeru
+ip addr replace 192.231.4.125/30 dev eth4   # Misato
+ip addr replace 192.231.4.121/30 dev eth5   # Kaji
+ip addr replace 192.231.4.117/30 dev eth6   # Asuka
+ip addr replace 192.231.4.113/30 dev eth7   # Hikari
+ip addr replace 192.231.4.109/30 dev eth8   # Yui
+for i in 1 2 3 4 5 6 7 8; do ip link set eth$i up; done
+sysctl -w net.ipv4.ip_forward=1
+
+########## SOAL 5 (bagian 1): firewall dipasang SEBELUM DHCP ##########
+# supaya DHCP terbukti tetap jalan walau policy DROP
+echo "=== [Soal 5] Firewall Gendo ==="
+command -v iptables >/dev/null || { apt-get update && apt-get install -y iptables; }
+iptables -F INPUT
+iptables -F FORWARD
+
+# Loopback
+iptables -A INPUT -i lo -j ACCEPT
+# (a) balasan koneksi yang sudah ada
+iptables -A INPUT   -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+# DHCP dari NAT1 (server port 67 -> client port 68)
+iptables -A INPUT -i $WAN -p udp --sport 67 --dport 68 -j ACCEPT
+# (d) jaringan internal -> Gendo sendiri (tidak boleh datang dari sisi NAT1)
+iptables -A INPUT ! -i $WAN -s $PREFIX -j ACCEPT
+# (b) jaringan internal -> internet
+iptables -A FORWARD ! -i $WAN -o $WAN -s $PREFIX -j ACCEPT
+# (c) antar-LAN
+iptables -A FORWARD ! -i $WAN ! -o $WAN -s $PREFIX -d $PREFIX -j ACCEPT
+# Policy DROP: koneksi baru dari sisi NAT1 tidak bisa masuk
+iptables -P INPUT DROP
+iptables -P FORWARD DROP
+iptables -P OUTPUT ACCEPT
+
+########## SOAL 2 & 3: DHCP + default route ke NAT1 ##########
+echo "=== [Soal 2/3] DHCP eth0 & default route ==="
+if ! ip -4 addr show $WAN | grep -q inet || ! ip route | grep -q '^default'; then
+  dhclient -v $WAN 2>/dev/null || /gns3/bin/busybox udhcpc -i $WAN -q
+fi
+ip -br a show $WAN
+ip route | grep default
+
+########## SOAL 3: routing statis (22 rute, sudah diringkas) ##########
+echo "=== [Soal 3] Routing statis ==="
+# Fuyutsuki (eth2)
+ip route replace 192.231.3.192/27 via 192.231.4.134
+ip route replace 192.231.4.56/29  via 192.231.4.134
+ip route replace 192.231.4.72/29  via 192.231.4.134
+ip route replace 192.231.4.164/30 via 192.231.4.134
+ip route replace 192.231.4.168/30 via 192.231.4.134
+# Shigeru (eth3)
+ip route replace 192.231.4.80/28  via 192.231.4.130
+ip route replace 192.231.4.160/30 via 192.231.4.130
+# Misato (eth4)
+ip route replace 192.231.4.64/29  via 192.231.4.126
+# Kaji (eth5)
+ip route replace 192.231.4.100/30 via 192.231.4.122
+# Asuka (eth6)
+ip route replace 192.231.3.128/26 via 192.231.4.118
+ip route replace 192.231.4.48/29  via 192.231.4.118
+ip route replace 192.231.4.96/30  via 192.231.4.118
+ip route replace 192.231.4.152/29 via 192.231.4.118
+# Hikari (eth7)
+ip route replace 192.231.2.0/24   via 192.231.4.114
+ip route replace 192.231.3.224/27 via 192.231.4.114
+ip route replace 192.231.4.148/30 via 192.231.4.114
+# Yui (eth8)
+ip route replace 192.231.0.0/23   via 192.231.4.110
+ip route replace 192.231.3.0/25   via 192.231.4.110
+ip route replace 192.231.4.0/27   via 192.231.4.110
+ip route replace 192.231.4.32/28  via 192.231.4.110
+ip route replace 192.231.4.136/29 via 192.231.4.110
+ip route replace 192.231.4.144/30 via 192.231.4.110
+
+########## SOAL 4: DNS + NAT ##########
+echo "=== [Soal 4] DNS & NAT ==="
+printf "nameserver 8.8.8.8\nnameserver 192.168.122.1\n" > /etc/resolv.conf
+iptables -t nat -F POSTROUTING
+iptables -t nat -A POSTROUTING -s $PREFIX -o $WAN -j MASQUERADE
+
+########## Tampilkan hasil ##########
+echo "=== iptables -S ==="
+iptables -S
+echo "=== iptables -t nat -S ==="
+iptables -t nat -S
+echo "=== Uji dari Gendo ==="
+ping -c 2 8.8.8.8
+EOF
+chmod +x /root/gendo.sh
+/root/gendo.sh
+
+Gendo
+/root/gendo.sh
+iptables -S
+
+Armisael
+ping -c 3 8.8.8.8
+
+
+SOAL 6
+Quarters
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.0.2
+    netmask 255.255.254.0
+    gateway 192.231.0.1
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.0.2/23 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.0.1
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Comm-Net
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.2.2
+    netmask 255.255.255.0
+    gateway 192.231.2.1
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.2.2/24 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.2.1
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Hangar-Crew
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.3.2
+    netmask 255.255.255.128
+    gateway 192.231.3.1
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.3.2/25 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.3.1
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Sachiel
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.3.130
+    netmask 255.255.255.192
+    gateway 192.231.3.129
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.3.130/26 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.3.129
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Pen-Pen
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.3.194
+    netmask 255.255.255.224
+    gateway 192.231.3.193
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.3.194/27 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.3.193
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Medic-Bay
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.3.195
+    netmask 255.255.255.224
+    gateway 192.231.3.193
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.3.195/27 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.3.193
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Relay-Node
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.3.226
+    netmask 255.255.255.224
+    gateway 192.231.3.225
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.3.226/27 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.3.225
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Garden-Staff
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.2
+    netmask 255.255.255.224
+    gateway 192.231.4.1
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.2/27 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.1
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Dock-Crew
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.34
+    netmask 255.255.255.240
+    gateway 192.231.4.33
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.34/28 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.33
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Entry-Plug
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.50
+    netmask 255.255.255.248
+    gateway 192.231.4.49
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.50/29 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.49
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Dummy-Plug
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.51
+    netmask 255.255.255.248
+    gateway 192.231.4.49
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.51/29 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.49
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Magi-Casper
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.58
+    netmask 255.255.255.248
+    gateway 192.231.4.57
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.58/29 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.57
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Magi-Balthasar
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.59
+    netmask 255.255.255.248
+    gateway 192.231.4.57
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.59/29 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.57
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Magi-Melchior
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.60
+    netmask 255.255.255.248
+    gateway 192.231.4.57
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.60/29 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.57
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Unit-01
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.66
+    netmask 255.255.255.248
+    gateway 192.231.4.65
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.66/29 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.65
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Unit-02
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.67
+    netmask 255.255.255.248
+    gateway 192.231.4.65
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.67/29 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.65
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Unit-00
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.68
+    netmask 255.255.255.248
+    gateway 192.231.4.65
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.68/29 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.65
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Lilith
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.74
+    netmask 255.255.255.248
+    gateway 192.231.4.73
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.74/29 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.73
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Adam
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.75
+    netmask 255.255.255.248
+    gateway 192.231.4.73
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.75/29 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.73
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Zeruel
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.82
+    netmask 255.255.255.248
+    gateway 192.231.4.81
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.82/29 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.81
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Armisael
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.83
+    netmask 255.255.255.248
+    gateway 192.231.4.81
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.83/29 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.81
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Radar-Array
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.90
+    netmask 255.255.255.248
+    gateway 192.231.4.89
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.90/29 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.89
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Archive-Vault
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.98
+    netmask 255.255.255.252
+    gateway 192.231.4.97
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.98/30 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.97
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Spy
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.102
+    netmask 255.255.255.252
+    gateway 192.231.4.101
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.102/30 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.101
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Tokyo3-Core
+cat > /etc/network/interfaces << 'EOF'
+auto eth0
+iface eth0 inet static
+    address 192.231.4.106
+    netmask 255.255.255.252
+    gateway 192.231.4.105
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+EOF
+ip addr flush dev eth0
+ip addr add 192.231.4.106/30 dev eth0
+ip link set eth0 up
+ip route replace default via 192.231.4.105
+echo nameserver 8.8.8.8 > /etc/resolv.conf
+ip -br a show eth0; ip route
+
+Unit-01
+cat > /root/no6.sh << 'EOF'
+#!/bin/bash
+# Soal 6 - bukti IP statis Unit-01
+echo "=== [$(hostname)] ip -br a ==="
+ip -br a
+echo "=== /etc/network/interfaces (permanen) ==="
+cat /etc/network/interfaces
+echo "=== ip route ==="
+ip route
+GW=$(ip route | awk '/^default/{print $3}')
+echo "=== ping gateway ($GW) ==="
+ping -c 3 $GW
+EOF
+chmod +x /root/no6.sh
+/root/no6.sh
+
+Unit-01
+/root/no6.sh
+# Stop -> Start Unit-01, lalu:
+/root/no6.sh
+
+
+SOAL 7
+Magi-Casper
+cat > /root/Magi-Casper.sh << 'EOF'
+#!/bin/bash
+# Soal 7 - Magi-Casper: install iptables + netcat-traditional, listener TCP 5000
+PORTS="5000"
+
+echo "=== [$(hostname)] Install paket ==="
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get install -y iptables netcat-traditional
+update-alternatives --set nc /bin/nc.traditional 2>/dev/null
+nc -h 2>&1 | head -1
+
+echo "=== Nyalakan listener ==="
+pkill -f magi-listener 2>/dev/null; pkill -x nc 2>/dev/null; sleep 1
+for P in $PORTS; do
+  : > /root/pesan_$P.log
+  setsid bash -c '
+    P=$1
+    while true; do
+      MSG=$(nc -l -p $P 2>/dev/null)
+      [ -n "$MSG" ] && echo "[$(date +%H:%M:%S)] $(hostname) port $P menerima: $MSG" >> /root/pesan_$P.log
+    done' magi-listener-$P $P > /dev/null 2>&1 &
+done
+sleep 1
+echo "=== Port yang LISTEN ==="
+ss -ltnp 2>/dev/null | grep -E ":(5000|5001)\b" || netstat -ltnp | grep -E ":(5000|5001)\b"
+echo "Lihat pesan masuk:  cat /root/pesan_5000.log"
+EOF
+chmod +x /root/Magi-Casper.sh
+/root/Magi-Casper.sh
+
+Magi-Balthasar
+cat > /root/Magi-Balthasar.sh << 'EOF'
+#!/bin/bash
+# Soal 7 - Magi-Balthasar: install iptables + netcat-traditional, listener TCP 5000 & 5001
+PORTS="5000 5001"
+
+echo "=== [$(hostname)] Install paket ==="
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get install -y iptables netcat-traditional
+update-alternatives --set nc /bin/nc.traditional 2>/dev/null
+nc -h 2>&1 | head -1
+
+echo "=== Nyalakan listener ==="
+pkill -f magi-listener 2>/dev/null; pkill -x nc 2>/dev/null; sleep 1
+for P in $PORTS; do
+  : > /root/pesan_$P.log
+  setsid bash -c '
+    P=$1
+    while true; do
+      MSG=$(nc -l -p $P 2>/dev/null)
+      [ -n "$MSG" ] && echo "[$(date +%H:%M:%S)] $(hostname) port $P menerima: $MSG" >> /root/pesan_$P.log
+    done' magi-listener-$P $P > /dev/null 2>&1 &
+done
+sleep 1
+echo "=== Port yang LISTEN ==="
+ss -ltnp 2>/dev/null | grep -E ":(5000|5001)\b" || netstat -ltnp | grep -E ":(5000|5001)\b"
+echo "Lihat pesan masuk:  cat /root/pesan_5000.log /root/pesan_5001.log"
+EOF
+chmod +x /root/Magi-Balthasar.sh
+/root/Magi-Balthasar.sh
+
+Magi-Melchior
+cat > /root/Magi-Melchior.sh << 'EOF'
+#!/bin/bash
+# Soal 7 - Magi-Melchior: install iptables + netcat-traditional, listener TCP 5000
+PORTS="5000"
+
+echo "=== [$(hostname)] Install paket ==="
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get install -y iptables netcat-traditional
+update-alternatives --set nc /bin/nc.traditional 2>/dev/null
+nc -h 2>&1 | head -1
+
+echo "=== Nyalakan listener ==="
+pkill -f magi-listener 2>/dev/null; pkill -x nc 2>/dev/null; sleep 1
+for P in $PORTS; do
+  : > /root/pesan_$P.log
+  setsid bash -c '
+    P=$1
+    while true; do
+      MSG=$(nc -l -p $P 2>/dev/null)
+      [ -n "$MSG" ] && echo "[$(date +%H:%M:%S)] $(hostname) port $P menerima: $MSG" >> /root/pesan_$P.log
+    done' magi-listener-$P $P > /dev/null 2>&1 &
+done
+sleep 1
+echo "=== Port yang LISTEN ==="
+ss -ltnp 2>/dev/null | grep -E ":(5000|5001)\b" || netstat -ltnp | grep -E ":(5000|5001)\b"
+echo "Lihat pesan masuk:  cat /root/pesan_5000.log"
+EOF
+chmod +x /root/Magi-Melchior.sh
+/root/Magi-Melchior.sh
+
+Lilith
+cat > /root/Lilith.sh << 'EOF'
+#!/bin/bash
+# Soal 7 - Lilith: kirim pesan ke MAGI
+kirim() {  # $1=nama $2=ip $3=port
+  echo "Halo $1 port $3, dari Lilith ($(date +%H:%M:%S))" | nc -w 2 $2 $3
+  RC=$?
+  [ $RC -eq 0 ] && echo "[TERKIRIM] $1 $2:$3" || echo "[GAGAL rc=$RC] $1 $2:$3"
+}
+echo "=== [Lilith] Kirim pesan ke MAGI ==="
+kirim Magi-Casper    192.231.4.58 5000
+kirim Magi-Balthasar 192.231.4.59 5000
+kirim Magi-Balthasar 192.231.4.59 5001
+kirim Magi-Melchior  192.231.4.60 5000
+EOF
+chmod +x /root/Lilith.sh
+/root/Lilith.sh
+
+Tampilkan pesan yang diterima
+# Magi-Casper & Magi-Melchior
+cat /root/pesan_5000.log
+# Magi-Balthasar
+cat /root/pesan_5000.log /root/pesan_5001.log
+
+
+SOAL 8
+Pen-Pen
+cat > /root/Pen-Pen.sh << 'EOF'
+#!/bin/bash
+# Soal 8 - Pen-Pen: layanan TCP 80 -> "Welcome to Pen-Pen"
+echo "=== [$(hostname)] Install netcat-traditional ==="
+command -v nc.traditional >/dev/null || { apt-get update; DEBIAN_FRONTEND=noninteractive apt-get install -y netcat-traditional; }
+update-alternatives --set nc /bin/nc.traditional 2>/dev/null
+
+echo "=== Nyalakan layanan ==="
+pkill -f web-listener 2>/dev/null; pkill -x nc 2>/dev/null; sleep 1
+# port 80: Welcome to {hostname}
+setsid bash -c 'while true; do echo "Welcome to $(hostname)" | nc -l -p 80 -q 1; done' web-listener-80 >/dev/null 2>&1 &
+sleep 1
+echo "=== Port yang LISTEN ==="
+ss -ltnp | grep -E ":(80|8080)\b"
+EOF
+chmod +x /root/Pen-Pen.sh
+/root/Pen-Pen.sh
+
+Tokyo3-Core
+cat > /root/Tokyo3-Core.sh << 'EOF'
+#!/bin/bash
+# Soal 8 - Tokyo3-Core: TCP 80 -> "Welcome to Tokyo3-Core", TCP 8080 -> "syifa imutz"
+echo "=== [$(hostname)] Install netcat-traditional ==="
+command -v nc.traditional >/dev/null || { apt-get update; DEBIAN_FRONTEND=noninteractive apt-get install -y netcat-traditional; }
+update-alternatives --set nc /bin/nc.traditional 2>/dev/null
+
+echo "=== Nyalakan layanan ==="
+pkill -f web-listener 2>/dev/null; pkill -x nc 2>/dev/null; sleep 1
+# port 80: Welcome to {hostname}
+setsid bash -c 'while true; do echo "Welcome to $(hostname)" | nc -l -p 80 -q 1; done' web-listener-80 >/dev/null 2>&1 &
+# port 8080: syifa imutz
+setsid bash -c 'while true; do echo "syifa imutz" | nc -l -p 8080 -q 1; done' web-listener-8080 >/dev/null 2>&1 &
+sleep 1
+echo "=== Port yang LISTEN ==="
+ss -ltnp | grep -E ":(80|8080)\b"
+EOF
+chmod +x /root/Tokyo3-Core.sh
+/root/Tokyo3-Core.sh
+
+Lilith
+cat > /root/no8.sh << 'EOF'
+#!/bin/bash
+# Soal 8 - Lilith: uji layanan Pen-Pen & Tokyo3-Core
+uji() {  # $1=nama $2=ip $3=port
+  echo "--- nc $1 ($2) port $3 ---"
+  START=$(date +%s.%N)
+  OUT=$(nc -w 3 $2 $3 < /dev/null 2>&1); RC=$?
+  END=$(date +%s.%N)
+  echo "Balasan : ${OUT:-<kosong>}"
+  echo "Exit code: $RC   Durasi: $(echo "$END - $START" | bc 2>/dev/null || awk "BEGIN{print $END-$START}") detik"
+}
+echo "=== [Lilith] Port yang DILAYANI ==="
+uji Pen-Pen     192.231.3.194 80
+uji Tokyo3-Core 192.231.4.106 80
+uji Tokyo3-Core 192.231.4.106 8080
+
+echo
+echo "=== [Lilith] Port yang TIDAK dilayani (harus langsung gagal) ==="
+uji Pen-Pen     192.231.3.194 22
+uji Tokyo3-Core 192.231.4.106 22
+EOF
+chmod +x /root/no8.sh
+/root/no8.sh
+
+
+SOAL 9
+Shigeru
+cat > /root/break_routing.sh << 'EOF'
+#!/bin/sh
+if [ "$FORCE" != 1 ]; then case "$(hostname)" in *[Ss]higeru*) ;; *) echo "Script ini hanya untuk Shigeru."; exit 1;; esac; fi
+ip2int(){ _o=$IFS; IFS=.; set -- $1; IFS=$_o; echo $(( ($1<<24)+($2<<16)+($3<<8)+$4 )); }
+int2ip(){ echo "$(( ($1>>24)&255 )).$(( ($1>>16)&255 )).$(( ($1>>8)&255 )).$(( $1&255 ))"; }
+[ "$(id -u)" = 0 ] || { echo "Harus dijalankan sebagai root"; exit 1; }
+ADDRS=$(ip -4 -o addr show | while read _ dev fam addr _; do [ "$dev" = lo ] && continue; echo "$dev $addr"; done)
+DEFDEV=$(ip route show default | sed -n "s/.* dev \([^ ]*\).*/\1/p" | head -1)
+if ip rule show | grep -q "iif .* lookup 100"; then echo "Script sudah dijalankan sebelumnya"; exit 1; fi
+LANIF=; L30=; LANIP=
+while read dev addr; do
+  [ -z "$dev" ] && continue
+  if [ "${addr#*/}" = 30 ]; then L30="$L30 $dev:${addr%/*}"; else LANIF=$dev; LANIP=${addr%/*}; fi
+done <<EOT
+$ADDRS
+EOT
+UPIF=$DEFDEV; UPIP=; MKIF=; MKIP=
+for e in $L30; do d=${e%%:*}; i=${e#*:}; if [ "$d" = "$UPIF" ]; then UPIP=$i; else MKIF=$d; MKIP=$i; fi; done
+if [ -z "$LANIF" ] || [ -z "$UPIP" ] || [ -z "$MKIF" ]; then
+  echo "Topologi Shigeru belum terdeteksi. Selesaikan soal 2 dan 3 dulu (IP semua interface dan default route ke Gendo)."; exit 1; fi
+MKGW=$(int2ip $(( $(ip2int $MKIP) ^ 3 )))
+P=${P:-${LANIP%.*.*}}
+DOGMA=${DOGMA:-$P.4.72/29}
+echo 0 > /proc/sys/net/ipv4/ip_forward
+ip route replace default via $MKGW dev $MKIF
+ip route del blackhole $DOGMA 2>/dev/null
+ip route add blackhole $DOGMA
+ip route flush table 100 2>/dev/null
+ip route add unreachable default table 100
+ip rule del iif $LANIF lookup 100 priority 90 2>/dev/null
+ip rule add iif $LANIF lookup 100 priority 90
+echo "Script sudah dirusak"
+EOF
+sh /root/break_routing.sh
+
+Tunjukkan gejala
+# di Lilith  -> GAGAL
+ping -c 3 192.231.4.83
+# di Armisael -> BERHASIL
+ping -c 3 192.231.4.81
+
+Shigeru
+cat > /root/diag9.sh << 'EOF'
+#!/bin/bash
+echo "=== 1. IP forwarding ==="
+cat /proc/sys/net/ipv4/ip_forward
+echo "=== 2. Tabel routing utama ==="
+ip route
+echo "=== 3. Policy routing (ip rule) ==="
+ip rule
+echo "=== 4. Isi tabel 100 ==="
+ip route show table 100
+echo "=== 5. Simulasi keputusan routing ==="
+echo "-- paket dari Armisael (masuk eth2) ke Lilith:"
+ip route get 192.231.4.74 from 192.231.4.83 iif eth2
+echo "-- paket dari Shigeru ke Lilith:"
+ip route get 192.231.4.74
+echo "-- paket dari Shigeru ke internet:"
+ip route get 8.8.8.8
+EOF
+chmod +x /root/diag9.sh
+/root/diag9.sh
+
+Shigeru
+cat > /root/fix_routing.sh << 'EOF'
+#!/bin/bash
+# Soal 9 - perbaikan sabotase routing di Shigeru
+echo "1) Nyalakan lagi IP forwarding"
+sysctl -w net.ipv4.ip_forward=1
+echo "2) Kembalikan default route ke Gendo"
+ip route replace default via 192.231.4.129 dev eth0
+echo "3) Hapus blackhole Dogma"
+ip route del blackhole 192.231.4.72/29 2>/dev/null
+echo "4) Hapus policy routing ke tabel 100"
+while ip rule del iif eth2 lookup 100 2>/dev/null; do :; done
+ip route flush table 100 2>/dev/null
+echo "5) Pastikan rute ke Radar tetap ada"
+ip route replace 192.231.4.88/29 via 192.231.4.162
+echo "=== Hasil ==="
+cat /proc/sys/net/ipv4/ip_forward
+ip route
+ip rule
+EOF
+chmod +x /root/fix_routing.sh
+/root/fix_routing.sh
+
+Lilith
+ping -c 3 192.231.4.83
+
+
+SOAL 10
+Misato dan Gendo
+cat > /root/break_nat.sh << 'EOF'
+#!/bin/sh
+ip2int(){ _o=$IFS; IFS=.; set -- $1; IFS=$_o; echo $(( ($1<<24)+($2<<16)+($3<<8)+$4 )); }
+int2ip(){ echo "$(( ($1>>24)&255 )).$(( ($1>>16)&255 )).$(( ($1>>8)&255 )).$(( $1&255 ))"; }
+[ "$(id -u)" = 0 ] || { echo "Harus dijalankan sebagai root"; exit 1; }
+command -v iptables >/dev/null 2>&1 || { echo "iptables belum ada, mencoba memasang..."; (apt-get update -qq && apt-get install -y -qq iptables) >/dev/null 2>&1 || apk add -q iptables >/dev/null 2>&1; }
+command -v iptables >/dev/null 2>&1 || { echo "iptables gagal dipasang. Pasang manual dulu."; exit 1; }
+ADDRS=$(ip -4 -o addr show | while read _ dev fam addr _; do [ "$dev" = lo ] && continue; echo "$dev $addr"; done)
+DEFDEV=$(ip route show default | sed -n "s/.* dev \([^ ]*\).*/\1/p" | head -1)
+[ -n "$DEFDEV" ] || { echo "Default route belum ada. Selesaikan soal 2 sampai 4 dulu."; exit 1; }
+INTIP=$(echo "$ADDRS" | while read dev addr; do [ "$dev" != "$DEFDEV" ] && { echo "${addr%/*}"; break; }; done)
+P=${P:-${INTIP%.*.*}}
+case "$(hostname)" in
+  *[Mm]isato*) NODE=misato ;;
+  *[Gg]endo*)  NODE=gendo ;;
+  *) [ "$FORCE" = misato ] && NODE=misato; [ "$FORCE" = gendo ] && NODE=gendo
+     [ -n "$NODE" ] || { echo "Jalankan di Misato dan di Gendo."; exit 1; } ;;
+esac
+if [ "$NODE" = misato ]; then
+  CAGEIF=; while read dev addr; do [ "$dev" != "$DEFDEV" ] && { CAGEIF=$dev; CADDR=$addr; break; }; done <<EOT
+$ADDRS
+EOT
+  [ -n "$CAGEIF" ] || { echo "Interface Cage tidak terdeteksi."; exit 1; }
+  len=${CADDR#*/}; ipn=$(ip2int ${CADDR%/*}); mask=$(( (0xFFFFFFFF << (32-len)) & 0xFFFFFFFF ))
+  CAGE=$(int2ip $(( ipn & mask )))/$len
+  UPIF=$DEFDEV
+else
+  WAN=$DEFDEV
+  CAGE=${CAGE:-$P.4.64/29}
+  ip route show | grep -q "^$CAGE " || echo "Subnet tidak terdeteksi"
+fi
+if [ "$NODE" = misato ]; then
+  iptables -t nat -D POSTROUTING -s $CAGE ! -d $P.0.0/16 -o $UPIF -j SNAT --to-source 172.31.99.1 2>/dev/null
+  iptables -t nat -A POSTROUTING -s $CAGE ! -d $P.0.0/16 -o $UPIF -j SNAT --to-source 172.31.99.1
+else
+  iptables -t nat -D POSTROUTING -s $CAGE -o $WAN -j RETURN 2>/dev/null
+  iptables -t nat -I POSTROUTING 1 -s $CAGE -o $WAN -j RETURN
+fi
+echo "Script sudah dirusak"
+EOF
+sh /root/break_nat.sh
+
+Tunjukkan gejala
+# di Unit-01 -> GAGAL
+ping -c 3 8.8.8.8
+# di Spy -> BERHASIL
+ping -c 3 8.8.8.8
+# di Unit-01 ke Lilith -> BERHASIL
+ping -c 3 192.231.4.74
+
+Misato dan Gendo
+cat > /root/diag10.sh << 'EOF'
+#!/bin/bash
+echo "=== [$(hostname)] NAT POSTROUTING ==="
+iptables -t nat -L POSTROUTING -n -v --line-numbers
+echo "=== iptables -t nat -S ==="
+iptables -t nat -S
+EOF
+chmod +x /root/diag10.sh
+/root/diag10.sh
+
+Misato
+cat > /root/fix_nat.sh << 'EOF'
+#!/bin/bash
+# Soal 10 - hapus SNAT sabotase di Misato (hapus semua salinan bila dobel)
+while iptables -t nat -D POSTROUTING -s 192.231.4.64/29 ! -d 192.231.0.0/16 -o eth0 -j SNAT --to-source 172.31.99.1 2>/dev/null; do :; done
+echo "=== NAT Misato setelah perbaikan ==="
+iptables -t nat -L POSTROUTING -n -v --line-numbers
+EOF
+chmod +x /root/fix_nat.sh
+/root/fix_nat.sh
+
+Gendo
+cat > /root/fix_nat.sh << 'EOF'
+#!/bin/bash
+# Soal 10 - hapus RETURN sabotase di Gendo, pastikan MASQUERADE ada
+while iptables -t nat -D POSTROUTING -s 192.231.4.64/29 -o eth0 -j RETURN 2>/dev/null; do :; done
+iptables -t nat -C POSTROUTING -s 192.231.0.0/16 -o eth0 -j MASQUERADE 2>/dev/null || \
+iptables -t nat -A POSTROUTING -s 192.231.0.0/16 -o eth0 -j MASQUERADE
+echo "=== NAT Gendo setelah perbaikan ==="
+iptables -t nat -L POSTROUTING -n -v --line-numbers
+EOF
+chmod +x /root/fix_nat.sh
+/root/fix_nat.sh
+
+Buktikan
+# di Unit-01 -> BERHASIL
+ping -c 3 8.8.8.8
+# di Gendo -> counter MASQUERADE naik
+iptables -t nat -L POSTROUTING -n -v
+
+
+SOAL 11
+cat > /root/no11.sh << 'EOF'
+#!/bin/bash
+# Soal 11 - Magi-Casper: blokir ping masuk, izinkan ping keluar & TCP 5000
+
+iptables -F INPUT
+iptables -P INPUT ACCEPT
+
+# Izinkan loopback dan balasan koneksi milik Casper sendiri (termasuk echo-reply ping)
+iptables -A INPUT -i lo -j ACCEPT
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+# Tolak semua permintaan ping (ICMP echo-request) yang masuk ke Casper
+iptables -A INPUT -p icmp --icmp-type echo-request -j DROP
+
+# Pastikan layanan TCP 5000 tetap dapat diakses
+iptables -A INPUT -p tcp --dport 5000 -j ACCEPT
+
+echo "=== [Magi-Casper] Aturan INPUT aktif ==="
+iptables -L INPUT -n -v --line-numbers
+EOF
+chmod +x /root/no11.sh
+/root/no11.sh
+
+SOAL 12
+break_fw.sh
+#!/bin/sh
+if [ "$FORCE" != 1 ]; then case "$(hostname)" in *[Cc]asper*) ;; *) echo "Script ini hanya untuk Magi-Casper."; exit 1;; esac; fi
+[ "$(id -u)" = 0 ] || { echo "Harus root"; exit 1; }
+command -v iptables >/dev/null 2>&1 || { echo "iptables belum terpasang (soal 7)."; exit 1; }
+iptables -P INPUT ACCEPT
+iptables -P OUTPUT ACCEPT
+iptables -F INPUT
+iptables -F OUTPUT
+iptables -A INPUT -i lo -j ACCEPT
+iptables -A INPUT -p icmp -j DROP
+iptables -A OUTPUT -p udp --dport 53 -j DROP
+iptables -P INPUT DROP
+echo "Script sudah dirusak"
+
+cat > /root/diag12.sh << 'EOF'
+#!/bin/bash
+echo "=== [Magi-Casper] iptables -S ==="
+iptables -S
+echo "=== Detail rule & counter ==="
+iptables -L -n -v --line-numbers
+EOF
+chmod +x /root/diag12.sh
+/root/diag12.sh
+
+cat > /root/fix_fw.sh << 'EOF'
+#!/bin/bash
+# Soal 12 - perbaikan sabotase firewall di Magi-Casper (tetap menjaga aturan Soal 11)
+
+# Reset chain dengan aman agar idempoten
+iptables -P INPUT ACCEPT
+iptables -P OUTPUT ACCEPT
+iptables -F INPUT
+iptables -F OUTPUT
+
+# 1. Izinkan loopback
+iptables -A INPUT -i lo -j ACCEPT
+
+# 2. Izinkan balasan koneksi milik Casper sendiri (ping keluar, DNS, apt-get update)
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+# 3. Tetap tolak ping masuk ke Casper (menjaga syarat Soal 11)
+iptables -A INPUT -p icmp --icmp-type echo-request -j DROP
+
+# 4. Izinkan koneksi masuk ke layanan TCP 5000 (MAGI listener)
+iptables -A INPUT -p tcp --dport 5000 -j ACCEPT
+
+# 5. Pertahankan default policy INPUT DROP sesuai syarat hardening Soal 12
+iptables -P INPUT DROP
+iptables -P OUTPUT ACCEPT
+
+echo "=== [Magi-Casper] iptables -S setelah perbaikan ==="
+iptables -S
+echo "=== Detail rule & counter ==="
+iptables -L -n -v --line-numbers
+EOF
+chmod +x /root/fix_fw.sh
+/root/fix_fw.sh
+
+SOAL 13
+cat > /root/no13.sh << 'EOF'
+#!/bin/bash
+# Soal 13 - Magi-Balthasar: batasi TCP 5000 & 5001 hanya untuk Casper dan semua Pilot
+
+ALLOWED_IPS="192.231.4.58 192.231.4.66 192.231.4.67 192.231.4.68 192.231.3.130"
+PORTS="5000,5001"
+
+iptables -F INPUT
+iptables -P INPUT ACCEPT
+
+# 1. Izinkan loopback dan balasan koneksi milik Balthasar sendiri (ping 8.8.8.8, dll.)
+iptables -A INPUT -i lo -j ACCEPT
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+# 2. Izinkan Casper dan semua Pilot mengakses TCP 5000 & 5001
+for IP in $ALLOWED_IPS; do
+  iptables -A INPUT -p tcp -s $IP -m multiport --dports $PORTS -j ACCEPT
+done
+
+# 3. Tolak seketika (TCP RST) semua node lain pada TCP 5000 & 5001
+iptables -A INPUT -p tcp -m multiport --dports $PORTS -j REJECT --reject-with tcp-reset
+
+echo "=== [Magi-Balthasar] Aturan INPUT aktif ==="
+iptables -L INPUT -n -v --line-numbers
+EOF
+chmod +x /root/no13.sh
+/root/no13.sh
+
+SOAL 14
+cat > /root/no14.sh << 'EOF'
+#!/bin/bash
+# Soal 14 - Pen-Pen: pembatasan jadwal akses ping & TCP 80 (format waktu UTC = WIB - 7)
+
+PILOT_START="01:00"
+PILOT_STOP="09:00"
+PILOT_DAYS="Mon,Tue,Wed,Thu,Fri"
+STAF_START="10:00"
+STAF_STOP="16:00"
+
+PILOT_IPS="192.231.4.66 192.231.4.67 192.231.4.68 192.231.3.130"
+STAF_IPS="192.231.4.74 192.231.4.75"
+DUMMY_IPS="192.231.4.51 192.231.4.50 192.231.4.102"
+
+# Pastikan iptables & listener TCP 80 dari Soal 8 aktif
+command -v iptables >/dev/null || { apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y iptables; }
+ss -ltnp 2>/dev/null | grep -q ":80\b" || /root/Pen-Pen.sh
+
+iptables -F INPUT
+iptables -P INPUT ACCEPT
+
+# 1. Izinkan loopback dan balasan koneksi milik Pen-Pen sendiri
+iptables -A INPUT -i lo -j ACCEPT
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+# 2. Pilot: izinkan ping & TCP 80 hanya pada jadwal PILOT, sisanya DROP
+for IP in $PILOT_IPS; do
+  iptables -A INPUT -s $IP -p icmp --icmp-type echo-request -m time --utc --timestart $PILOT_START --timestop $PILOT_STOP --weekdays $PILOT_DAYS -j ACCEPT
+  iptables -A INPUT -s $IP -p tcp --dport 80 -m time --utc --timestart $PILOT_START --timestop $PILOT_STOP --weekdays $PILOT_DAYS -j ACCEPT
+  iptables -A INPUT -s $IP -p icmp --icmp-type echo-request -j DROP
+  iptables -A INPUT -s $IP -p tcp --dport 80 -j DROP
+done
+
+# 3. Staf Geofront: izinkan ping & TCP 80 hanya pada jadwal STAF, sisanya DROP
+for IP in $STAF_IPS; do
+  iptables -A INPUT -s $IP -p icmp --icmp-type echo-request -m time --utc --timestart $STAF_START --timestop $STAF_STOP -j ACCEPT
+  iptables -A INPUT -s $IP -p tcp --dport 80 -m time --utc --timestart $STAF_START --timestop $STAF_STOP -j ACCEPT
+  iptables -A INPUT -s $IP -p icmp --icmp-type echo-request -j DROP
+  iptables -A INPUT -s $IP -p tcp --dport 80 -j DROP
+done
+
+# 4. Terduga Dummy System: selalu tolak ping & TCP 80
+for IP in $DUMMY_IPS; do
+  iptables -A INPUT -s $IP -p icmp --icmp-type echo-request -j DROP
+  iptables -A INPUT -s $IP -p tcp --dport 80 -j DROP
+done
+
+# 5. Kelompok Lainnya otomatis diizinkan oleh policy default INPUT ACCEPT
+
+echo "=== Waktu UTC Pen-Pen saat ini: $(date -u) ==="
+echo "=== Aturan INPUT aktif ==="
+iptables -L INPUT -n -v --line-numbers
+EOF
+chmod +x /root/no14.sh
+/root/no14.sh
+
+SOAL 15
+cat > /root/no15.sh << 'EOF'
+#!/bin/bash
+# Soal 15 - Tokyo3-Core: batasi ping masuk maksimal 5/detik, buang kelebihannya
+
+command -v iptables >/dev/null || { apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y iptables; }
+
+iptables -F INPUT
+iptables -P INPUT ACCEPT
+
+# 1. Izinkan loopback
+iptables -A INPUT -i lo -j ACCEPT
+
+# 2. Batasi ping masuk (ICMP echo-request) maksimal 5 per detik
+iptables -A INPUT -p icmp --icmp-type echo-request -m limit --limit 5/second --limit-burst 5 -j ACCEPT
+
+# 3. Buang seluruh kelebihan ping masuk yang melampaui batas
+iptables -A INPUT -p icmp --icmp-type echo-request -j DROP
+
+# 4. Izinkan balasan koneksi milik Tokyo3-Core sendiri (termasuk echo-reply ping keluar)
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+echo "=== [Tokyo3-Core] Aturan INPUT aktif ==="
+iptables -L INPUT -n -v --line-numbers
+EOF
+chmod +x /root/no15.sh
+/root/no15.sh
+
+SOAL 16
+cat > /root/no16.sh << 'EOF'
+#!/bin/bash
+# Soal 16 - Tokyo3-Core: catat (SCAN-NERV:) & tolak seketika TCP 22, 23, 3306 dari Dummy-Plug
+
+command -v iptables >/dev/null || { apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y iptables; }
+ss -ltnp 2>/dev/null | grep -qE ":(80|8080)\b" || /root/Tokyo3-Core.sh
+
+DUMMY_IP="192.231.4.51"
+TRAP_PORTS="22,23,3306"
+
+iptables -F INPUT
+iptables -P INPUT ACCEPT
+
+# 1. Izinkan loopback
+iptables -A INPUT -i lo -j ACCEPT
+
+# 2. Pertahankan aturan Soal 15 (limit ping masuk maksimal 5/detik)
+iptables -A INPUT -p icmp --icmp-type echo-request -m limit --limit 5/second --limit-burst 5 -j ACCEPT
+iptables -A INPUT -p icmp --icmp-type echo-request -j DROP
+
+# 3. Izinkan balasan koneksi milik Tokyo3-Core sendiri
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+# 4. Soal 16: Catat percobaan TCP dari Dummy-Plug ke port 22, 23, 3306 lalu tolak seketika
+iptables -A INPUT -s $DUMMY_IP -p tcp -m multiport --dports $TRAP_PORTS -j LOG --log-prefix "SCAN-NERV: "
+iptables -A INPUT -s $DUMMY_IP -p tcp -m multiport --dports $TRAP_PORTS -j REJECT --reject-with tcp-reset
+
+# 5. Port 80, 8080, dan klien lain otomatis tetap dilayani oleh policy default INPUT ACCEPT
+
+echo "=== [Tokyo3-Core] Aturan INPUT aktif ==="
+iptables -L INPUT -n -v --line-numbers
+EOF
+chmod +x /root/no16.sh
+/root/no16.sh
+
+SOAL 17
+cat > /root/no17.sh << 'EOF'
+#!/bin/bash
+# Soal 17 - Fuyutsuki: DNAT seluruh koneksi TCP dari Magi-Casper ke Zeruel agar masuk ke Pen-Pen
+
+command -v iptables >/dev/null || { apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y iptables; }
+command -v conntrack >/dev/null || { apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y conntrack; }
+
+CASPER_IP="192.231.4.58"
+ZERUEL_IP="192.231.4.82"
+PENPEN_IP="192.231.3.194"
+
+# Bersihkan chain PREROUTING nat agar idempoten
+iptables -t nat -F PREROUTING
+
+# Alihkan hanya trafik TCP dari Magi-Casper ke Zeruel menuju Pen-Pen (ICMP/ping tidak ikut dialihkan)
+iptables -t nat -A PREROUTING -s $CASPER_IP -d $ZERUEL_IP -p tcp -j DNAT --to-destination $PENPEN_IP
+
+echo "=== [Fuyutsuki] Tabel NAT PREROUTING ==="
+iptables -t nat -L PREROUTING -n -v --line-numbers
+EOF
+chmod +x /root/no17.sh
+/root/no17.sh
+
+
+penpen
+command -v nc.traditional >/dev/null || { apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y netcat-traditional; }
+update-alternatives --set nc /bin/nc.traditional 2>/dev/null
+
+pkill -f listener-9000 2>/dev/null; sleep 1
+: > /root/pesan_9000.log
+setsid bash -c '
+  while true; do
+    MSG=$(nc -l -p 9000 2>/dev/null)
+    [ -n "MSG"]&&echo"[(date +%H:%M:%S)] $(hostname) port 9000 menerima: $MSG" >> /root/pesan_9000.log
+  done' listener-9000 >/dev/null 2>&1 &
+sleep 1
+ss -ltnp | grep :9000
+
+
+zeruel
+command -v nc.traditional >/dev/null || { apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y netcat-traditional; }
+update-alternatives --set nc /bin/nc.traditional 2>/dev/null
+
+pkill -f listener-9000 2>/dev/null; sleep 1
+: > /root/pesan_9000.log
+setsid bash -c '
+  while true; do
+    MSG=$(nc -l -p 9000 2>/dev/null)
+    [ -n "MSG"]&&echo"[(date +%H:%M:%S)] $(hostname) port 9000 menerima: $MSG" >> /root/pesan_9000.log
+  done' listener-9000 >/dev/null 2>&1 &
+sleep 1
+ss -ltnp | grep :9000
+
+
+SOAL 18
+cat > /root/no18.sh << 'EOF'
+#!/bin/bash
+# Soal 18 - Shigeru: lindungi zona sensitif (Monolith & Radar) berdasarkan interface eth0
+
+command -v iptables >/dev/null || {
+  printf "nameserver 8.8.8.8\nnameserver 192.168.122.1\n" > /etc/resolv.conf
+  apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y iptables
+}
+
+# Pastikan rute dasar Shigeru aktif (Soal 3)
+ip route replace default via 192.231.4.129
+ip route replace 192.231.4.88/29 via 192.231.4.162
+
+TERMINAL_SUBNET="192.231.4.56/29"
+WAN_UP="eth0"   # interface Shigeru yang menghadap Gendo
+
+iptables -F FORWARD
+iptables -P FORWARD ACCEPT
+
+# 1. Izinkan paket balasan (agar node dalam zona bebas memulai koneksi ke mana saja)
+iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+# 2. Pengecualian: izinkan ping (ICMP echo-request) dari subnet Terminal masuk lewat eth0
+iptables -A FORWARD -i $WAN_UP -s $TERMINAL_SUBNET -p icmp --icmp-type echo-request -j ACCEPT
+
+# 3. Tolak semua lalu lintas baru lainnya yang datang dari sisi Gendo (eth0) ke zona sensitif
+iptables -A FORWARD -i $WAN_UP -j DROP
+
+echo "=== [Shigeru] Aturan FORWARD aktif ==="
+iptables -L FORWARD -n -v --line-numbers
+EOF
+chmod +x /root/no18.sh
+/root/no18.sh
+
+
+SOAL 19
+Shigeru
+cat > /root/no19.sh << 'EOF'
+#!/bin/bash
+# Soal 19 - Shigeru: isolasi total Armisael (192.231.4.83) tanpa mengganggu Zeruel
+
+command -v iptables >/dev/null || {
+  printf "nameserver 8.8.8.8\nnameserver 192.168.122.1\n" > /etc/resolv.conf
+  apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y iptables
+}
+
+# Pastikan rute dasar Shigeru aktif (Soal 3)
+ip route replace default via 192.231.4.129
+ip route replace 192.231.4.88/29 via 192.231.4.162
+
+ARMISAEL_IP="192.231.4.83"
+TERMINAL_SUBNET="192.231.4.56/29"
+WAN_UP="eth0"
+
+iptables -F INPUT
+iptables -F OUTPUT
+iptables -F FORWARD
+iptables -P INPUT ACCEPT
+iptables -P OUTPUT ACCEPT
+iptables -P FORWARD ACCEPT
+
+# 1. Blokir total Armisael dari/ke gateway Shigeru (INPUT & OUTPUT) dan lintas jaringan (FORWARD)
+iptables -A INPUT   -s $ARMISAEL_IP -j DROP
+iptables -A OUTPUT  -d $ARMISAEL_IP -j DROP
+iptables -A FORWARD -s $ARMISAEL_IP -j DROP
+iptables -A FORWARD -d $ARMISAEL_IP -j DROP
+
+# 2. Pertahankan aturan Soal 18 untuk zona Monolith & Radar
+iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+iptables -A FORWARD -i $WAN_UP -s $TERMINAL_SUBNET -p icmp --icmp-type echo-request -j ACCEPT
+iptables -A FORWARD -i $WAN_UP -j DROP
+
+echo "=== [Shigeru] Aturan INPUT, OUTPUT, FORWARD ==="
+iptables -L -n -v --line-numbers
+EOF
+chmod +x /root/no19.sh
+/root/no19.sh
+
+Zeruel
+cat > /root/no19.sh << 'EOF'
+#!/bin/bash
+# Soal 19 - Zeruel: blokir lalu lintas masuk & keluar dengan tetangga satu switch (Armisael)
+
+command -v iptables >/dev/null || {
+  printf "nameserver 8.8.8.8\nnameserver 192.168.122.1\n" > /etc/resolv.conf
+  apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y iptables
+}
+
+ARMISAEL_IP="192.231.4.83"
+
+iptables -F INPUT
+iptables -F OUTPUT
+iptables -P INPUT ACCEPT
+iptables -P OUTPUT ACCEPT
+
+# Blokir semua lalu lintas dari dan menuju Armisael
+iptables -A INPUT  -s $ARMISAEL_IP -j DROP
+iptables -A OUTPUT -d $ARMISAEL_IP -j DROP
+
+echo "=== [Zeruel] Aturan INPUT & OUTPUT ==="
+iptables -L -n -v --line-numbers
+EOF
+chmod +x /root/no19.sh
+/root/no19.sh
+
+
+command -v nc.traditional >/dev/null || {
+  printf "nameserver 8.8.8.8\nnameserver 192.168.122.1\n" > /etc/resolv.conf
+  apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y netcat-traditional
+}
+update-alternatives --set nc /bin/nc.traditional 2>/dev/null
+
+pkill -f listener-9000 2>/dev/null; sleep 1
+: > /root/pesan_9000.log
+setsid bash -c '
+  while true; do
+    MSG=$(nc -l -p 9000 2>/dev/null)
+    [ -n "MSG"]&&echo"[(date +%H:%M:%S)] $(hostname) port 9000 menerima: $MSG" >> /root/pesan_9000.log
+  done' listener-9000 >/dev/null 2>&1 &
+sleep 1
+ss -ltnp | grep :9000
+
